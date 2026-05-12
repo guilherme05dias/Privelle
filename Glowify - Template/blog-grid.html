@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="no-js" lang="pt-BR">
+  <head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Élevra">
+    <!-- Favicon Icon -->
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <link rel="stylesheet" href="assets/css/select2.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/elevra-theme.css">
+    <style>
+      .el-blog-page { background-color: var(--el-nude); }
+      .cs_blog_filter_pill:hover { background: var(--el-vinho) !important; color: #fff !important; }
+      .cs_blog_featured:hover h2,
+      .cs_post_title a:hover { color: var(--el-rose-gold); }
+      .el-blog-page h1,
+      .el-blog-page h2,
+      .el-blog-page h3,
+      .el-blog-page p,
+      .el-blog-page .cs_post_meta { white-space: normal !important; overflow-wrap: anywhere; }
+      .cs_blog_featured,
+      .cs_blog_featured_info { min-width: 0; max-width: 100%; }
+      .cs_post.cs_style_2 { background: #fff; height: 100%; box-shadow: 0 4px 20px rgba(110,77,85,0.06); overflow: hidden; }
+      .cs_post_thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+      @media (max-width: 767px) {
+        .el-blog-page { overflow-x: hidden; }
+        .cs_blog_filter_wrap { justify-content: flex-start !important; flex-wrap: nowrap !important; overflow-x: auto; padding-bottom: 8px; }
+        .cs_blog_filter_pill { flex: 0 0 auto; }
+        .cs_blog_featured { grid-template-columns: 1fr !important; }
+        .cs_blog_featured_thumb { min-height: 240px !important; }
+        .cs_blog_featured_info { padding: 32px 24px !important; }
+        .cs_blog_featured_info h2 { font-size: 22px !important; line-height: 1.3 !important; }
+        .cs_blog_featured_info .cs_fs_18 { font-size: 16px !important; }
+      }
+    </style>
+    <!-- Page title -->
+    <title>Élevra — Diário Élevra: moda, fit, make e lifestyle</title>
+  </head>
+  <body class="el-blog-page">
+    <!-- Start Header Section -->
+    <header class="cs_site_header cs_style_1 cs_primary_color cs_sticky_header cs_white_bg el-header-minimal">
+      <div class="cs_main_header">
+        <div class="container">
+          <div class="cs_main_header_in el-header-row">
+
+            <!-- Logo -->
+            <div class="cs_main_header_left">
+              <a class="cs_site_branding" href="index.html">
+                <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 34px; width: auto;">
+              </a>
+            </div>
+
+            <!-- Nav central (desktop) -->
+            <div class="cs_nav_wrap el-nav-center">
+              <div class="cs_site_branding_wrap cs_mobile_show">
+                <a class="cs_site_branding" href="index.html">
+                  <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 30px; width: auto;">
+                </a>
+                <button class="cs_close_mobile_active">
+                  <i class="fa-regular fa-circle-xmark"></i>
+                </button>
+              </div>
+              <div class="cs_nav_out">
+                <nav class="cs_nav cs_mobile_active">
+                  <span class="cs_mobile_tab_btn cs_mobile_show">Menu</span>
+                  <ul class="cs_nav_list">
+                    <li><a href="moda.html">Moda</a></li>
+                    <li><a href="fit.html">Fit</a></li>
+                    <li><a href="make.html">Make</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="blog-grid.html">Blog</a></li>
+                  </ul>
+                </nav>
+                <div class="cs_header_social cs_mobile_show">
+                  <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ícones direita -->
+            <div class="cs_main_header_right">
+              <div class="cs_header_search_form_wrap">
+                <form action="#" class="cs_header_search_form">
+                  <input type="text" placeholder="Buscar…" class="cs_header_search_field">
+                  <button class="cs_header_submit_btn">
+                    <img src="assets/images/icons/search.svg" alt="">
+                  </button>
+                </form>
+              </div>
+              <button class="cs_mobile_search_toggle cs_mobile_show" type="button">
+                <img src="assets/images/icons/search.svg" alt="">
+              </button>
+              <ul class="cs_header_list cs_mp_0">
+                <li>
+                  <div class="cs_header_credential_btns">
+                    <a href="login.html"><img src="assets/images/icons/user.svg" alt="Conta"></a>
+                  </div>
+                </li>
+                <li>
+                  <button type="button" class="cs_cart_btn">
+                    <img src="assets/images/icons/bag.svg" alt="Carrinho">
+                    <span class="cs_cart_label cs_accent_bg cs_white_color">0</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="cs_header_overlay_mobile"></div>
+    </header>
+    <div class="cs_cart_card_wrap">
+      <div class="cs_cart_card">
+        <div class="cs_cart_card_head cs_gray_bg">
+          <h3 class="mb-0 cs_fs_18 cs_semibold">Seu Carrinho (0)</h3>
+          <button class="cs_cart_close">Fechar</button>
+        </div>
+        <div class="cs_cart_card_body">
+          <div class="cs_cart_card_body_in">
+            <div style="text-align: center; padding: 60px 20px; color: rgba(30,27,28,0.7);">
+              <p class="cs_fs_18 mb-0" style="font-family: 'Bodoni Moda', serif; color: var(--primary);">Seu carrinho está vazio.</p>
+              <p class="cs_fs_14 mt-2" style="font-weight: 300;">Conheça nossa curadoria.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cs_cart_card_footer">
+          <div class="cs_cart_card_subtotal">
+            <span>Subtotal:</span>
+            <span class="cs_primary_color cs_semibold">R$ 0,00</span>
+          </div>
+          <a href="moda.html" class="cs_btn cs_style_2 cs_medium cs_type_1 w-100">
+            <span>Explorar Moda</span>
+          </a>
+          <div class="cs_height_10 cs_height_lg_10"></div>
+          <a href="fit.html" class="cs_btn cs_style_1 cs_medium cs_type_1 w-100">
+            <span>Explorar Fit</span>
+          </a>
+        </div>
+      </div>
+      <div class="cs_cart_overlay"></div>
+    </div>
+    <!-- End Header Section -->
+    <!-- TODO Guilherme: adicionar assets/images/blog_hero.jpeg -->
+    <div class="cs_breadcamp_wrap cs_style_2 cs_bg_filed" data-src="assets/images/blog_hero.jpeg">
+      <div class="container">
+        <div class="cs_breadcamp_in">
+          <h1 class="cs_breadcamp_title cs_fs_36 cs_semibold cs_white_color">Diário Élevra</h1>
+          <ol class="breadcrumb cs_fs_18 mb-0 cs_white_color">
+            <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+            <li class="breadcrumb-item active">Diário</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="cs_height_60 cs_height_lg_50"></div>
+    <div class="container">
+      <div class="cs_blog_filter_wrap" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px;">
+        <a href="#" class="cs_blog_filter_pill active" data-filter="all" style="padding: 8px 20px; border: 1px solid var(--el-vinho); background: var(--el-vinho); color: #fff; border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;">Todos</a>
+        <a href="#" class="cs_blog_filter_pill" data-filter="moda" style="padding: 8px 20px; border: 1px solid var(--el-vinho); background: transparent; color: var(--el-vinho); border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;">Moda</a>
+        <a href="#" class="cs_blog_filter_pill" data-filter="fit" style="padding: 8px 20px; border: 1px solid var(--el-vinho); background: transparent; color: var(--el-vinho); border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;">Fit</a>
+        <a href="#" class="cs_blog_filter_pill" data-filter="make" style="padding: 8px 20px; border: 1px solid var(--el-vinho); background: transparent; color: var(--el-vinho); border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;">Make</a>
+        <a href="#" class="cs_blog_filter_pill" data-filter="lifestyle" style="padding: 8px 20px; border: 1px solid var(--el-vinho); background: transparent; color: var(--el-vinho); border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;">Lifestyle</a>
+      </div>
+      <a href="blog-details.html" class="cs_blog_featured" data-category="moda" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(110,77,85,0.08); text-decoration: none; margin-bottom: 64px;">
+        <div class="cs_blog_featured_thumb" style="background-image: url('assets/images/blog/post_1.jpeg'); background-size: cover; background-position: center; min-height: 380px;"></div>
+        <div class="cs_blog_featured_info" style="padding: 48px 40px; display: flex; flex-direction: column; justify-content: center;">
+          <div style="display: inline-block; padding: 4px 12px; background: var(--el-vinho); color: #fff; border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; align-self: flex-start; margin-bottom: 16px;">Moda</div>
+          <h2 class="cs_secondary_font cs_primary_color" style="font-size: 36px; font-weight: 500; line-height: 1.2; margin-bottom: 16px;">A nova era da alfaiataria leve</h2>
+          <p class="cs_light cs_fs_18" style="margin-bottom: 24px;">Tecidos com toque sedoso e modelagens fluidas redefinem o que entendemos por traje formal.</p>
+          <div class="cs_light cs_fs_14 cs_ternary_color">Equipe Élevra · 8 mai 2026 · 6 min de leitura</div>
+        </div>
+      </a>
+    </div>
+    <div class="container">
+      <div class="row cs_gap_y_40">
+            <div class="col-lg-4 col-md-6">
+              <div class="cs_post cs_style_2 cs_type_1 cs_radius_8" data-category="moda">
+                <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                  <img src="assets/images/blog/post_2.jpeg" alt="5 peças atemporais que valem o investimento">
+                </a>
+                <div class="cs_post_info">
+                  <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-vinho); color: #fff;">Moda</div>
+                  <div class="cs_post_meta cs_light cs_primary_color">
+                    <span>Equipe Élevra</span>
+                    <span>2 mai 2026</span>
+                  </div>
+                  <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">5 peças atemporais que valem o investimento</a></h2>
+                  <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 8px;">4 min de leitura</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="cs_post cs_style_2 cs_type_1 cs_radius_8" data-category="make">
+                <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                  <img src="assets/images/blog/post_3.jpeg" alt="Skincare de manhã: o ritual de 4 passos">
+                </a>
+                <div class="cs_post_info">
+                  <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-champagne); color: var(--el-preto);">Make</div>
+                  <div class="cs_post_meta cs_light cs_primary_color">
+                    <span>Equipe Élevra</span>
+                    <span>28 abr 2026</span>
+                  </div>
+                  <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">Skincare de manhã: o ritual de 4 passos</a></h2>
+                  <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 8px;">5 min de leitura</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="cs_post cs_style_2 cs_type_1 cs_radius_8" data-category="moda">
+                <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                  <img src="assets/images/blog/post_4.jpeg" alt="Como compor um look monocromático em 3 tons">
+                </a>
+                <div class="cs_post_info">
+                  <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-vinho); color: #fff;">Moda</div>
+                  <div class="cs_post_meta cs_light cs_primary_color">
+                    <span>Equipe Élevra</span>
+                    <span>22 abr 2026</span>
+                  </div>
+                  <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">Como compor um look monocromático em 3 tons</a></h2>
+                  <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 8px;">4 min de leitura</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="cs_post cs_style_2 cs_type_1 cs_radius_8" data-category="fit">
+                <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                  <img src="assets/images/blog/post_5.jpeg" alt="Pilates clássico vs. contemporâneo: qual escolher">
+                </a>
+                <div class="cs_post_info">
+                  <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-rose-gold); color: #fff;">Fit</div>
+                  <div class="cs_post_meta cs_light cs_primary_color">
+                    <span>Equipe Élevra</span>
+                    <span>15 abr 2026</span>
+                  </div>
+                  <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">Pilates clássico vs. contemporâneo: qual escolher</a></h2>
+                  <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 8px;">7 min de leitura</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="cs_post cs_style_2 cs_type_1 cs_radius_8" data-category="make">
+                <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                  <img src="assets/images/blog/post_6.jpeg" alt="Perfumaria nicho: como construir seu repertório">
+                </a>
+                <div class="cs_post_info">
+                  <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-champagne); color: var(--el-preto);">Make</div>
+                  <div class="cs_post_meta cs_light cs_primary_color">
+                    <span>Equipe Élevra</span>
+                    <span>8 abr 2026</span>
+                  </div>
+                  <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">Perfumaria nicho: como construir seu repertório</a></h2>
+                  <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 8px;">8 min de leitura</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="cs_post cs_style_2 cs_type_1 cs_radius_8" data-category="lifestyle">
+                <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                  <img src="assets/images/blog/post_7.jpeg" alt="Os neutros que vão dominar a próxima estação">
+                </a>
+                <div class="cs_post_info">
+                  <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-preto); color: #fff;">Lifestyle</div>
+                  <div class="cs_post_meta cs_light cs_primary_color">
+                    <span>Equipe Élevra</span>
+                    <span>1 abr 2026</span>
+                  </div>
+                  <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">Os neutros que vão dominar a próxima estação</a></h2>
+                  <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 8px;">5 min de leitura</p>
+                </div>
+              </div>
+            </div>
+      </div>
+      <div class="cs_height_120 cs_height_lg_70"></div>
+    </div>
+    <!-- Start Footer Section -->
+    <footer class="cs_footer cs_style_1 cs_primary_color cs_light cs_white_bg">
+      <div class="cs_height_100 cs_height_lg_60"></div>
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 48px;">
+          <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 44px; width: auto;">
+        </div>
+        <div class="cs_footer_row" style="justify-content: center;">
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Explorar</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="moda.html">Moda</a></li>
+                <li><a href="fit.html">Fit</a></li>
+                <li><a href="make.html">Make</a></li>
+                <li><a href="blog-grid.html">Blog</a></li>
+                <li><a href="#">Sobre</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Minha Conta</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="login.html">Entrar</a></li>
+                <li><a href="signup.html">Cadastrar</a></li>
+                <li><a href="wishlist.html">Favoritos</a></li>
+                <li><a href="#">Meus Pedidos</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Atendimento</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="#">Fale Conosco</a></li>
+                <li><a href="#">Envio e Trocas</a></li>
+                <li><a href="#">Dúvidas Frequentes</a></li>
+                <li><a href="mailto:atendimento@elevra.com.br">atendimento@elevra.com.br</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="cs_bottom_footer" style="text-align: center; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(110,77,85,0.12);">
+          <div style="margin-bottom: 16px;">
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+          <ul class="cs_footer_links cs_mp_0 cs_fs_14" style="justify-content: center;">
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos e Condições</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs_height_60 cs_height_lg_40"></div>
+    </footer>
+    <!-- End Footer Section -->
+    <!-- Script -->
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/jquery.slick.min.js"></script>
+    <script src="assets/js/select2.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

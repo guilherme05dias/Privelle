@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="no-js" lang="pt-BR">
+  <head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Élevra">
+    <!-- Favicon Icon -->
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <link rel="stylesheet" href="assets/css/select2.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/elevra-theme.css">
+    <style>
+      .el-account-page { background-color: var(--el-nude); }
+      .el-account-page .breadcrumb a { color: var(--el-vinho); }
+      .el-account-page .breadcrumb .active { color: var(--el-rose-gold); }
+      .cs_account_tile:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(110,77,85,0.12) !important; }
+      .cs_account_status_badge { display: inline-flex; align-items: center; white-space: nowrap; }
+      @media (max-width: 575px) {
+        body { overflow-x: hidden; }
+        .el-account-page .cs_account_wrap,
+        .el-account-page .cs_account_content,
+        .el-account-page .cs_account_card { width: 100%; min-width: 0; }
+        .el-account-page .cs_account_card,
+        .el-account-page .cs_address_card { overflow-wrap: anywhere; }
+        .el-account-page .cs_account_card p,
+        .el-account-page .cs_account_card h2,
+        .el-account-page .cs_account_card h3 { white-space: normal !important; }
+        .el-account-page .cs_account_card .cs_fs_18 { font-size: 16px; }
+        .el-account-page .cs_account_card .cs_fs_36 { font-size: 28px; }
+        .cs_account_card_head { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .cs_account_card_head .cs_form_field { max-width: 100% !important; }
+        .cs_account_status_badge { white-space: normal; }
+        .cs_plr_25 { padding-left: 20px !important; padding-right: 20px !important; }
+        .cs_order_timeline { overflow-x: auto; min-width: 640px; padding-bottom: 8px !important; }
+        .el-account-actions a,
+        .el-account-actions button { width: 100%; justify-content: center; text-align: center; }
+      }
+    </style>
+    <!-- Page title -->
+    <title>Élevra — Editar endereço</title>
+  </head>
+  <body class="el-account-page">
+    <!-- Start Header Section -->
+    <header class="cs_site_header cs_style_1 cs_primary_color cs_sticky_header cs_white_bg el-header-minimal">
+      <div class="cs_main_header">
+        <div class="container">
+          <div class="cs_main_header_in el-header-row">
+
+            <!-- Logo -->
+            <div class="cs_main_header_left">
+              <a class="cs_site_branding" href="index.html">
+                <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 34px; width: auto;">
+              </a>
+            </div>
+
+            <!-- Nav central (desktop) -->
+            <div class="cs_nav_wrap el-nav-center">
+              <div class="cs_site_branding_wrap cs_mobile_show">
+                <a class="cs_site_branding" href="index.html">
+                  <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 30px; width: auto;">
+                </a>
+                <button class="cs_close_mobile_active">
+                  <i class="fa-regular fa-circle-xmark"></i>
+                </button>
+              </div>
+              <div class="cs_nav_out">
+                <nav class="cs_nav cs_mobile_active">
+                  <span class="cs_mobile_tab_btn cs_mobile_show">Menu</span>
+                  <ul class="cs_nav_list">
+                    <li><a href="moda.html">Moda</a></li>
+                    <li><a href="fit.html">Fit</a></li>
+                    <li><a href="make.html">Make</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="blog-grid.html">Blog</a></li>
+                  </ul>
+                </nav>
+                <div class="cs_header_social cs_mobile_show">
+                  <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ícones direita -->
+            <div class="cs_main_header_right">
+              <div class="cs_header_search_form_wrap">
+                <form action="#" class="cs_header_search_form">
+                  <input type="text" placeholder="Buscar…" class="cs_header_search_field">
+                  <button class="cs_header_submit_btn">
+                    <img src="assets/images/icons/search.svg" alt="">
+                  </button>
+                </form>
+              </div>
+              <button class="cs_mobile_search_toggle cs_mobile_show" type="button">
+                <img src="assets/images/icons/search.svg" alt="">
+              </button>
+              <ul class="cs_header_list cs_mp_0">
+                <li>
+                  <div class="cs_header_credential_btns">
+                    <a href="login.html"><img src="assets/images/icons/user.svg" alt="Conta"></a>
+                  </div>
+                </li>
+                <li>
+                  <button type="button" class="cs_cart_btn">
+                    <img src="assets/images/icons/bag.svg" alt="Carrinho">
+                    <span class="cs_cart_label cs_accent_bg cs_white_color">0</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="cs_header_overlay_mobile"></div>
+    </header>
+    <div class="cs_cart_card_wrap">
+      <div class="cs_cart_card">
+        <div class="cs_cart_card_head cs_gray_bg">
+          <h3 class="mb-0 cs_fs_18 cs_semibold">Seu Carrinho (0)</h3>
+          <button class="cs_cart_close">Fechar</button>
+        </div>
+        <div class="cs_cart_card_body">
+          <div class="cs_cart_card_body_in">
+            <div style="text-align: center; padding: 60px 20px; color: rgba(30,27,28,0.7);">
+              <p class="cs_fs_18 mb-0" style="font-family: 'Bodoni Moda', serif; color: var(--primary);">Seu carrinho está vazio.</p>
+              <p class="cs_fs_14 mt-2" style="font-weight: 300;">Conheça nossa curadoria.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cs_cart_card_footer">
+          <div class="cs_cart_card_subtotal">
+            <span>Subtotal:</span>
+            <span class="cs_primary_color cs_semibold">R$ 0,00</span>
+          </div>
+          <a href="moda.html" class="cs_btn cs_style_2 cs_medium cs_type_1 w-100">
+            <span>Explorar Moda</span>
+          </a>
+          <div class="cs_height_10 cs_height_lg_10"></div>
+          <a href="fit.html" class="cs_btn cs_style_1 cs_medium cs_type_1 w-100">
+            <span>Explorar Fit</span>
+          </a>
+        </div>
+      </div>
+      <div class="cs_cart_overlay"></div>
+    </div>
+    <!-- End Header Section -->
+    <div class="container">
+      <div class="cs_height_45 cs_height_lg_45"></div>
+      <ol class="breadcrumb cs_fs_18 mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+        <li class="breadcrumb-item"><a href="my-account.html">Minha Conta</a></li>
+        <li class="breadcrumb-item active">Editar endereço</li>
+      </ol>
+      <div class="cs_height_30 cs_height_lg_30"></div>
+    </div>
+    <div class="container">
+      <div class="cs_account_wrap">
+        <div class="cs_account_nav cs_radius_10">
+          <div class="cs_account_avatar">
+            <!-- TODO Guilherme: substituir por assets/images/elevra/avatar_maria.jpeg -->
+            <img src="assets/images/avatar_1.jpeg" alt="Avatar Maria">
+            <h3 class=""><span>Olá,</span> <br>Maria Beatriz</h3>
+          </div>
+          <ul class="cs_account_nav_list cs_mp_0">
+            <li>
+              <a href="my-account.html"><span>Minha Conta</span></a>
+            </li>
+            <li>
+              <a href="orders.html"><span>Meus pedidos</span></a>
+            </li>
+            <li class="active">
+              <a href="address.html"><span>Endereços</span></a>
+            </li>
+            <li>
+              <a href="account-details.html"><span>Meus dados</span></a>
+            </li>
+            <li>
+              <a href="wishlist.html"><span>Favoritos</span></a>
+            </li>
+            <li>
+              <a href="login.html" data-todo="backend-auth-logout" id="logout_link"><span>Sair</span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="cs_account_content">
+          <div class="cs_account_card cs_radius_10">
+            <div class="cs_account_card_head cs_type_1">
+              <h3 class="cs_fs_18 mb-0">Editar endereço</h3>
+              <a href="address.html" class="cs_text_btn cs_accent_color cs_medium"><span>← Voltar</span></a>
+            </div>
+            <div class="cs_plr_25">
+              <hr>
+              <div class="cs_height_25 cs_height_lg_25"></div>
+              <form data-todo="backend-address-update">
+                <div class="row cs_gap_y_20">
+                  <div class="col-lg-12">
+                    <label class="cs_medium">Apelido do endereço <span class="cs_accent_color">*</span></label>
+                    <input type="text" class="cs_form_field" placeholder="Ex.: Casa, Trabalho, Casa da mãe" value="Trabalho">
+                  </div>
+                  <div class="col-lg-4">
+                    <label class="cs_medium">CEP <span class="cs_accent_color">*</span></label>
+                    <input type="text" class="cs_form_field" id="addr_cep" placeholder="00000-000" maxlength="9" value="01310-200" required data-todo="backend-cep-autocomplete">
+                    <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 6px;"><a href="#" class="cs_accent_color">Não sei meu CEP</a></p>
+                  </div>
+                  <div class="col-lg-8">
+                    <label class="cs_medium">Rua / Avenida <span class="cs_accent_color">*</span></label>
+                    <input type="text" class="cs_form_field" value="Av. Paulista" required>
+                  </div>
+                  <div class="col-lg-4">
+                    <label class="cs_medium">Número <span class="cs_accent_color">*</span></label>
+                    <input type="text" class="cs_form_field" value="1500" required>
+                  </div>
+                  <div class="col-lg-8">
+                    <label class="cs_medium">Complemento</label>
+                    <input type="text" class="cs_form_field" value="8º andar" placeholder="Apto, bloco, referência">
+                  </div>
+                  <div class="col-lg-6">
+                    <label class="cs_medium">Bairro <span class="cs_accent_color">*</span></label>
+                    <input type="text" class="cs_form_field" value="Bela Vista" required>
+                  </div>
+                  <div class="col-lg-4">
+                    <label class="cs_medium">Cidade <span class="cs_accent_color">*</span></label>
+                    <input type="text" class="cs_form_field" value="São Paulo" required>
+                  </div>
+                  <div class="col-lg-2">
+                    <label class="cs_medium">UF <span class="cs_accent_color">*</span></label>
+                    <select class="cs_form_field" required>
+                  <option value="">UF</option>
+                  <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option selected>SP</option><option>SE</option><option>TO</option>
+                    </select>
+                  </div>
+                  <div class="col-lg-12">
+                    <label class="cs_medium">Recebedora <span class="cs_accent_color">*</span></label>
+                    <input type="text" class="cs_form_field" value="Maria Beatriz Élevra" required>
+                  </div>
+                  <div class="col-lg-6">
+                    <label class="cs_medium">Telefone para contato <span class="cs_accent_color">*</span></label>
+                    <input type="tel" class="cs_form_field" id="addr_phone" value="(11) 99876-5432" maxlength="15" required>
+                  </div>
+                  <div class="col-lg-12">
+                    <div class="cs_custom_checkbox cs_style_1 cs_light">
+                      <input type="checkbox" id="addr_set_primary">
+                      <span>Definir como endereço principal</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="cs_height_40 cs_height_lg_30"></div>
+                <button type="submit" class="cs_btn cs_style_1 cs_type_1"><span>Salvar alterações</span></button>
+                <a href="address.html" class="cs_btn cs_style_2 cs_medium" style="margin-left: 12px;"><span>Cancelar</span></a>
+              </form>
+              <div class="cs_height_30 cs_height_lg_30"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_70"></div>
+    <!-- Start Footer Section -->
+    <footer class="cs_footer cs_style_1 cs_primary_color cs_light cs_white_bg">
+      <div class="cs_height_100 cs_height_lg_60"></div>
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 48px;">
+          <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 44px; width: auto;">
+        </div>
+        <div class="cs_footer_row" style="justify-content: center;">
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Explorar</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="moda.html">Moda</a></li>
+                <li><a href="fit.html">Fit</a></li>
+                <li><a href="make.html">Make</a></li>
+                <li><a href="blog-grid.html">Blog</a></li>
+                <li><a href="#">Sobre</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Minha Conta</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="login.html">Entrar</a></li>
+                <li><a href="signup.html">Cadastrar</a></li>
+                <li><a href="wishlist.html">Favoritos</a></li>
+                <li><a href="#">Meus Pedidos</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Atendimento</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="#">Fale Conosco</a></li>
+                <li><a href="#">Envio e Trocas</a></li>
+                <li><a href="#">Dúvidas Frequentes</a></li>
+                <li><a href="mailto:atendimento@elevra.com.br">atendimento@elevra.com.br</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="cs_bottom_footer" style="text-align: center; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(110,77,85,0.12);">
+          <div style="margin-bottom: 16px;">
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+          <ul class="cs_footer_links cs_mp_0 cs_fs_14" style="justify-content: center;">
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos e Condições</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs_height_60 cs_height_lg_40"></div>
+    </footer>
+    <!-- End Footer Section -->
+    <!-- Script -->
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/jquery.slick.min.js"></script>
+    <script src="assets/js/select2.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+      (function() {
+        function mask(el, fn) {
+          if (el) el.addEventListener('input', function(e) { e.target.value = fn(e.target.value); });
+        }
+        mask(document.getElementById('addr_cep'), function(v) {
+          v = v.replace(/\D/g, '').slice(0, 8);
+          if (v.length > 5) return v.slice(0, 5) + '-' + v.slice(5);
+          return v;
+        });
+        mask(document.getElementById('addr_phone'), function(v) {
+          var digits = v.replace(/\D/g, '').slice(0, 11);
+          if (digits.length > 10) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7);
+          if (digits.length > 6) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 6) + '-' + digits.slice(6);
+          if (digits.length > 2) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
+          return digits;
+        });
+      })();
+    </script>
+  </body>
+</html>

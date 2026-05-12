@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html class="no-js" lang="pt-BR">
+  <head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Élevra">
+    <!-- Favicon Icon -->
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <link rel="stylesheet" href="assets/css/select2.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/elevra-theme.css">
+    <style>
+      .el-blog-page { background-color: var(--el-nude); }
+      .el-blog-page h1,
+      .el-blog-page h2,
+      .el-blog-page h3,
+      .el-blog-page p,
+      .el-blog-page .cs_post_meta { white-space: normal !important; overflow-wrap: anywhere; }
+      .cs_blog_details p { margin-bottom: 18px; }
+      .cs_post.cs_style_2 { background: #fff; height: 100%; box-shadow: 0 4px 20px rgba(110,77,85,0.06); overflow: hidden; }
+      .cs_post_thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+      @media (max-width: 767px) {
+        .el-blog-page { overflow-x: hidden; }
+        .cs_blog_details h1 { font-size: 18px !important; line-height: 1.35 !important; }
+        .cs_blog_details .cs_fs_18 { font-size: 16px !important; }
+        .cs_post_meta { display: block !important; }
+        .cs_post_meta span { display: block; margin: 6px 0 0 !important; }
+      }
+    </style>
+    <!-- Page title -->
+    <title>Élevra — A nova era da alfaiataria leve</title>
+  </head>
+  <body class="el-blog-page">
+    <!-- Start Header Section -->
+    <header class="cs_site_header cs_style_1 cs_primary_color cs_sticky_header cs_white_bg el-header-minimal">
+      <div class="cs_main_header">
+        <div class="container">
+          <div class="cs_main_header_in el-header-row">
+
+            <!-- Logo -->
+            <div class="cs_main_header_left">
+              <a class="cs_site_branding" href="index.html">
+                <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 34px; width: auto;">
+              </a>
+            </div>
+
+            <!-- Nav central (desktop) -->
+            <div class="cs_nav_wrap el-nav-center">
+              <div class="cs_site_branding_wrap cs_mobile_show">
+                <a class="cs_site_branding" href="index.html">
+                  <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 30px; width: auto;">
+                </a>
+                <button class="cs_close_mobile_active">
+                  <i class="fa-regular fa-circle-xmark"></i>
+                </button>
+              </div>
+              <div class="cs_nav_out">
+                <nav class="cs_nav cs_mobile_active">
+                  <span class="cs_mobile_tab_btn cs_mobile_show">Menu</span>
+                  <ul class="cs_nav_list">
+                    <li><a href="moda.html">Moda</a></li>
+                    <li><a href="fit.html">Fit</a></li>
+                    <li><a href="make.html">Make</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="blog-grid.html">Blog</a></li>
+                  </ul>
+                </nav>
+                <div class="cs_header_social cs_mobile_show">
+                  <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ícones direita -->
+            <div class="cs_main_header_right">
+              <div class="cs_header_search_form_wrap">
+                <form action="#" class="cs_header_search_form">
+                  <input type="text" placeholder="Buscar…" class="cs_header_search_field">
+                  <button class="cs_header_submit_btn">
+                    <img src="assets/images/icons/search.svg" alt="">
+                  </button>
+                </form>
+              </div>
+              <button class="cs_mobile_search_toggle cs_mobile_show" type="button">
+                <img src="assets/images/icons/search.svg" alt="">
+              </button>
+              <ul class="cs_header_list cs_mp_0">
+                <li>
+                  <div class="cs_header_credential_btns">
+                    <a href="login.html"><img src="assets/images/icons/user.svg" alt="Conta"></a>
+                  </div>
+                </li>
+                <li>
+                  <button type="button" class="cs_cart_btn">
+                    <img src="assets/images/icons/bag.svg" alt="Carrinho">
+                    <span class="cs_cart_label cs_accent_bg cs_white_color">0</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="cs_header_overlay_mobile"></div>
+    </header>
+    <div class="cs_cart_card_wrap">
+      <div class="cs_cart_card">
+        <div class="cs_cart_card_head cs_gray_bg">
+          <h3 class="mb-0 cs_fs_18 cs_semibold">Seu Carrinho (0)</h3>
+          <button class="cs_cart_close">Fechar</button>
+        </div>
+        <div class="cs_cart_card_body">
+          <div class="cs_cart_card_body_in">
+            <div style="text-align: center; padding: 60px 20px; color: rgba(30,27,28,0.7);">
+              <p class="cs_fs_18 mb-0" style="font-family: 'Bodoni Moda', serif; color: var(--primary);">Seu carrinho está vazio.</p>
+              <p class="cs_fs_14 mt-2" style="font-weight: 300;">Conheça nossa curadoria.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cs_cart_card_footer">
+          <div class="cs_cart_card_subtotal">
+            <span>Subtotal:</span>
+            <span class="cs_primary_color cs_semibold">R$ 0,00</span>
+          </div>
+          <a href="moda.html" class="cs_btn cs_style_2 cs_medium cs_type_1 w-100">
+            <span>Explorar Moda</span>
+          </a>
+          <div class="cs_height_10 cs_height_lg_10"></div>
+          <a href="fit.html" class="cs_btn cs_style_1 cs_medium cs_type_1 w-100">
+            <span>Explorar Fit</span>
+          </a>
+        </div>
+      </div>
+      <div class="cs_cart_overlay"></div>
+    </div>
+    <!-- End Header Section -->
+    <div class="container">
+      <div class="cs_height_45 cs_height_lg_45"></div>
+      <ol class="breadcrumb cs_fs_18 mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+        <li class="breadcrumb-item"><a href="blog-grid.html">Diário</a></li>
+        <li class="breadcrumb-item active">A nova era da alfaiataria leve</li>
+      </ol>
+      <div class="cs_height_30 cs_height_lg_30"></div>
+    </div>
+    <div class="container">
+      <article class="cs_blog_details cs_light" style="max-width: 800px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <span style="display: inline-block; padding: 6px 16px; background: var(--el-vinho); color: #fff; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;">Moda</span>
+        </div>
+        <h1 class="cs_secondary_font cs_primary_color text-center" style="font-size: 48px; font-weight: 500; line-height: 1.15; margin-bottom: 20px;">A nova era da alfaiataria leve</h1>
+        <p class="cs_light cs_fs_18 text-center" style="max-width: 640px; margin: 0 auto 28px; color: var(--ternary);">Tecidos com toque sedoso e modelagens fluidas redefinem o que entendemos por traje formal.</p>
+        <div class="cs_post_meta text-center" style="margin-bottom: 48px; color: var(--ternary); font-size: 14px;">
+          <span><i class="fa-solid fa-circle-user"></i> Equipe Élevra</span>
+          <span style="margin-left: 16px;"><i class="fa-solid fa-clock"></i> 8 mai 2026</span>
+          <span style="margin-left: 16px;"><i class="fa-regular fa-eye"></i> 6 min de leitura</span>
+        </div>
+        <img src="assets/images/blog/post_1.jpeg" alt="A nova era da alfaiataria leve" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 48px;">
+        <div style="font-size: 17px; line-height: 1.75; color: var(--secondary);">
+          <p>Por décadas, alfaiataria foi sinônimo de rigidez: ombros estruturados, cintura marcada, cair impecavelmente reto. A nova alfaiataria leve abandona esses códigos sem perder a sofisticação. Em vez de tecidos pesados, viscose com toque de seda. Em vez de modelagem fechada, caimento solto que se move com o corpo.</p>
+          <h2 class="cs_secondary_font cs_primary_color" style="font-size: 28px; font-weight: 500; margin-top: 40px; margin-bottom: 16px;">Os tecidos que estão dominando</h2>
+          <p>Viscose com elastano, crepe acetinado e linho misto formam o trio que está reescrevendo as peças de trabalho. Eles compartilham uma característica essencial: drape — a forma como o tecido cai sobre o corpo. Diferente da alfaiataria clássica, que é construída em cima de entretelas e cortes precisos, esses tecidos pedem o oposto: deixar a gravidade fazer o trabalho.</p>
+          <p>O resultado é um look que parece formal de longe e confortável de perto — exatamente o que a vida atual exige.</p>
+          <img src="assets/images/blog/post_4.jpeg" alt="Detalhe de modelagem leve" style="width: 100%; height: auto; border-radius: 8px; margin: 32px 0;">
+          <h2 class="cs_secondary_font cs_primary_color" style="font-size: 28px; font-weight: 500; margin-top: 40px; margin-bottom: 16px;">Como adaptar para o dia a dia</h2>
+          <p>O blazer leve substitui o cardigan. A calça com pregas frontais funciona com tênis branco no almoço e com sandália de salto fino à noite. A camisa de manga balão dispensa a necessidade de acessórios. A regra é simples: cada peça precisa funcionar em pelo menos três contextos diferentes.</p>
+          <h2 class="cs_secondary_font cs_primary_color" style="font-size: 28px; font-weight: 500; margin-top: 40px; margin-bottom: 16px;">A paleta que sustenta o estilo</h2>
+          <p>Champagne, vinho rosé, marfim e nude. A alfaiataria leve casa naturalmente com a paleta neutra-quente — cores que envelhecem bem, combinam entre si e atravessam estações sem parecer datadas. É roupa para guardar, não para descartar no fim do ano.</p>
+        </div>
+        <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(110,77,85,0.15);">
+          <p class="cs_fs_14 cs_light" style="margin-bottom: 12px;">Tags:</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="blog-grid.html" class="tag-cloud-link" style="padding: 6px 14px; background: var(--accent-light); color: var(--el-vinho); border-radius: 999px; font-size: 13px; text-decoration: none;">Moda</a>
+            <a href="blog-grid.html" class="tag-cloud-link" style="padding: 6px 14px; background: var(--accent-light); color: var(--el-vinho); border-radius: 999px; font-size: 13px; text-decoration: none;">Alfaiataria</a>
+            <a href="blog-grid.html" class="tag-cloud-link" style="padding: 6px 14px; background: var(--accent-light); color: var(--el-vinho); border-radius: 999px; font-size: 13px; text-decoration: none;">Atemporal</a>
+            <a href="blog-grid.html" class="tag-cloud-link" style="padding: 6px 14px; background: var(--accent-light); color: var(--el-vinho); border-radius: 999px; font-size: 13px; text-decoration: none;">Tecidos</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="container">
+      <div style="max-width: 800px; margin: 64px auto 0; padding: 48px 32px; background: var(--el-vinho); color: #fff; border-radius: 12px; text-align: center;">
+        <p class="cs_fs_18" style="margin-bottom: 12px; opacity: 0.85;">Inspirou? Conheça a curadoria.</p>
+        <h3 class="cs_secondary_font" style="font-size: 28px; font-weight: 500; margin-bottom: 24px; color: #fff;">Veja peças de alfaiataria leve em Moda</h3>
+        <a href="moda.html" class="cs_btn cs_style_1 cs_fs_18 cs_medium" style="background: #fff; color: var(--el-vinho); border: none;">EXPLORAR MODA →</a>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_70"></div>
+    <div class="container">
+      <h2 class="cs_secondary_font cs_primary_color text-center" style="font-size: 32px; font-weight: 500; margin-bottom: 48px;">Continue lendo</h2>
+      <div class="row cs_gap_y_40">
+          <div class="col-lg-4 col-md-6">
+            <div class="cs_post cs_style_2 cs_type_1 cs_radius_8">
+              <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                <img src="assets/images/blog/post_2.jpeg" alt="5 peças atemporais que valem o investimento">
+              </a>
+              <div class="cs_post_info">
+                <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-vinho); color: #fff;">Moda</div>
+                <div class="cs_post_meta cs_light cs_primary_color">
+                  <span>Equipe Élevra</span>
+                  <span>2 mai 2026</span>
+                </div>
+                <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">5 peças atemporais que valem o investimento</a></h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="cs_post cs_style_2 cs_type_1 cs_radius_8">
+              <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                <img src="assets/images/blog/post_4.jpeg" alt="Como compor um look monocromático em 3 tons">
+              </a>
+              <div class="cs_post_info">
+                <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-vinho); color: #fff;">Moda</div>
+                <div class="cs_post_meta cs_light cs_primary_color">
+                  <span>Equipe Élevra</span>
+                  <span>22 abr 2026</span>
+                </div>
+                <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">Como compor um look monocromático em 3 tons</a></h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="cs_post cs_style_2 cs_type_1 cs_radius_8">
+              <a href="blog-details.html" class="cs_post_thumb cs_bg_filed cs_radius_8">
+                <img src="assets/images/blog/post_7.jpeg" alt="Os neutros que vão dominar a próxima estação">
+              </a>
+              <div class="cs_post_info">
+                <div class="cs_post_category text-uppercase cs_light" style="background: var(--el-preto); color: #fff;">Lifestyle</div>
+                <div class="cs_post_meta cs_light cs_primary_color">
+                  <span>Equipe Élevra</span>
+                  <span>1 abr 2026</span>
+                </div>
+                <h2 class="cs_post_title cs_fs_24 cs_medium cs_secondary_font"><a href="blog-details.html">Os neutros que vão dominar a próxima estação</a></h2>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_70"></div>
+    <!-- Start Footer Section -->
+    <footer class="cs_footer cs_style_1 cs_primary_color cs_light cs_white_bg">
+      <div class="cs_height_100 cs_height_lg_60"></div>
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 48px;">
+          <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 44px; width: auto;">
+        </div>
+        <div class="cs_footer_row" style="justify-content: center;">
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Explorar</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="moda.html">Moda</a></li>
+                <li><a href="fit.html">Fit</a></li>
+                <li><a href="make.html">Make</a></li>
+                <li><a href="blog-grid.html">Blog</a></li>
+                <li><a href="#">Sobre</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Minha Conta</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="login.html">Entrar</a></li>
+                <li><a href="signup.html">Cadastrar</a></li>
+                <li><a href="wishlist.html">Favoritos</a></li>
+                <li><a href="#">Meus Pedidos</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Atendimento</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="#">Fale Conosco</a></li>
+                <li><a href="#">Envio e Trocas</a></li>
+                <li><a href="#">Dúvidas Frequentes</a></li>
+                <li><a href="mailto:atendimento@elevra.com.br">atendimento@elevra.com.br</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="cs_bottom_footer" style="text-align: center; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(110,77,85,0.12);">
+          <div style="margin-bottom: 16px;">
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+          <ul class="cs_footer_links cs_mp_0 cs_fs_14" style="justify-content: center;">
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos e Condições</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs_height_60 cs_height_lg_40"></div>
+    </footer>
+    <!-- End Footer Section -->
+    <!-- Script -->
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/jquery.slick.min.js"></script>
+    <script src="assets/js/select2.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

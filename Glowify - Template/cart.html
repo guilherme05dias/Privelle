@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html class="no-js" lang="pt-BR">
+  <head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Élevra">
+    <!-- Favicon Icon -->
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <link rel="stylesheet" href="assets/css/select2.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/elevra-theme.css">
+    <style>
+      @media (max-width: 575px) {
+        body { overflow-x: hidden; }
+        .cs_breadcamp_wrap .breadcrumb { display: none; }
+        .cs_breadcamp_title { font-size: 30px !important; line-height: 1.2; }
+        .cs_coupon_form { gap: 10px; }
+        .cs_coupon_form .cs_btn { width: 100%; }
+        .cs_order_card { padding-left: 24px !important; padding-right: 24px !important; }
+        .cs_payment_method_list span { white-space: normal !important; }
+        .cs_cart_list .cs_product_card.cs_style_11 {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+          width: min(320px, calc(100vw - 32px)) !important;
+          max-width: 320px !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          box-sizing: border-box;
+        }
+        .cs_cart_list .cs_product_thumb {
+          width: 100% !important;
+          max-width: 220px;
+          margin: 0 auto 20px;
+        }
+        .cs_cart_list .cs_product_thumb img {
+          width: 100% !important;
+          height: auto !important;
+          object-fit: cover;
+        }
+        .cs_cart_list .cs_product_card_right {
+          min-width: 0;
+          width: 100% !important;
+          padding-right: 28px;
+          box-sizing: border-box;
+        }
+        #cart_clear_all { flex: 0 0 100%; justify-content: flex-start; }
+        .cs_cart_list .cs_product_card_close {
+          right: 12px !important;
+          top: 12px !important;
+        }
+      }
+    </style>
+    <!-- Page title -->
+    <title>Élevra — Sua sacola</title>
+  </head>
+  <body>
+    <!-- Start Header Section -->
+    <header class="cs_site_header cs_style_1 cs_primary_color cs_sticky_header cs_white_bg el-header-minimal">
+      <div class="cs_main_header">
+        <div class="container">
+          <div class="cs_main_header_in el-header-row">
+
+            <!-- Logo -->
+            <div class="cs_main_header_left">
+              <a class="cs_site_branding" href="index.html">
+                <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 34px; width: auto;">
+              </a>
+            </div>
+
+            <!-- Nav central (desktop) -->
+            <div class="cs_nav_wrap el-nav-center">
+              <div class="cs_site_branding_wrap cs_mobile_show">
+                <a class="cs_site_branding" href="index.html">
+                  <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 30px; width: auto;">
+                </a>
+                <button class="cs_close_mobile_active">
+                  <i class="fa-regular fa-circle-xmark"></i>
+                </button>
+              </div>
+              <div class="cs_nav_out">
+                <nav class="cs_nav cs_mobile_active">
+                  <span class="cs_mobile_tab_btn cs_mobile_show">Menu</span>
+                  <ul class="cs_nav_list">
+                    <li><a href="moda.html">Moda</a></li>
+                    <li><a href="fit.html">Fit</a></li>
+                    <li><a href="make.html">Make</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="blog-grid.html">Blog</a></li>
+                  </ul>
+                </nav>
+                <div class="cs_header_social cs_mobile_show">
+                  <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ícones direita -->
+            <div class="cs_main_header_right">
+              <div class="cs_header_search_form_wrap">
+                <form action="#" class="cs_header_search_form">
+                  <input type="text" placeholder="Buscar…" class="cs_header_search_field">
+                  <button class="cs_header_submit_btn">
+                    <img src="assets/images/icons/search.svg" alt="">
+                  </button>
+                </form>
+              </div>
+              <button class="cs_mobile_search_toggle cs_mobile_show" type="button">
+                <img src="assets/images/icons/search.svg" alt="">
+              </button>
+              <ul class="cs_header_list cs_mp_0">
+                <li>
+                  <div class="cs_header_credential_btns">
+                    <a href="login.html"><img src="assets/images/icons/user.svg" alt="Conta"></a>
+                  </div>
+                </li>
+                <li>
+                  <button type="button" class="cs_cart_btn">
+                    <img src="assets/images/icons/bag.svg" alt="Carrinho">
+                    <span class="cs_cart_label cs_accent_bg cs_white_color">0</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="cs_header_overlay_mobile"></div>
+    </header>
+<div class="cs_site_header_height_1"></div>
+    <div class="cs_cart_card_wrap">
+      <div class="cs_cart_card">
+        <div class="cs_cart_card_head cs_gray_bg">
+          <h3 class="mb-0 cs_fs_18 cs_semibold">Seu Carrinho (0)</h3>
+          <button class="cs_cart_close">Fechar</button>
+        </div>
+        <div class="cs_cart_card_body">
+          <div class="cs_cart_card_body_in">
+            <div style="text-align: center; padding: 60px 20px; color: rgba(30,27,28,0.7);">
+              <p class="cs_fs_18 mb-0" style="font-family: 'Bodoni Moda', serif; color: var(--primary);">Seu carrinho está vazio.</p>
+              <p class="cs_fs_14 mt-2" style="font-weight: 300;">Conheça nossa curadoria.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cs_cart_card_footer">
+          <div class="cs_cart_card_subtotal">
+            <span>Subtotal:</span>
+            <span class="cs_primary_color cs_semibold">R$ 0,00</span>
+          </div>
+          <a href="moda.html" class="cs_btn cs_style_2 cs_medium cs_type_1 w-100">
+            <span>Explorar Moda</span>
+          </a>
+          <div class="cs_height_10 cs_height_lg_10"></div>
+          <a href="fit.html" class="cs_btn cs_style_1 cs_medium cs_type_1 w-100">
+            <span>Explorar Fit</span>
+          </a>
+        </div>
+      </div>
+      <div class="cs_cart_overlay"></div>
+    </div>
+    <!-- End Header Section -->
+    <!-- TODO Guilherme: adicionar assets/images/cart_hero.jpeg -->
+    <div class="cs_breadcamp_wrap cs_style_2 cs_bg_filed" data-src="assets/images/cart_hero.jpeg">
+      <div class="container">
+        <div class="cs_breadcamp_in">
+          <h1 class="cs_breadcamp_title cs_fs_36 cs_semibold cs_white_color">Sua sacola</h1>
+          <ol class="breadcrumb cs_fs_18 mb-0 cs_white_color">
+            <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+            <li class="breadcrumb-item active">Sacola</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_70"></div>
+    <div class="container">
+      <div class="row cs_gap_y_40">
+        <div class="col-xxl-8 col-lg-7">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <h2 class="cs_fs_36 cs_secondary_font cs_medium mb-0">Minha sacola <span class="cs_accent_color cs_fs_24">(3 itens)</span></h2>
+            <button type="button" id="cart_clear_all" class="cs_delete_btn" data-todo="backend-cart-clear" style="background: none; border: none; color: var(--el-rose-gold); cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+              <i class="fa-regular fa-trash-can"></i> Limpar sacola
+            </button>
+          </div>
+          <div class="cs_height_40 cs_height_lg_40"></div>
+          <ul class="cs_cart_list cs_mp_0">              <li>
+                <div class="cs_product_card cs_style_11 cs_radius_10">
+                  <a href="product-details.html" class="cs_product_thumb">
+                    <img src="assets/images/moda/produto_01.png" alt="Vestido Midi Champagne">
+                  </a>
+                  <div class="cs_product_card_right">
+                    <div class="cs_product_category text-uppercase cs_fs_14 cs_light">
+                      <a href="moda.html">ÉLEVRA MODA</a>
+                    </div>
+                    <h2 class="cs_product_title cs_fs_24 cs_medium cs_secondary_font">
+                      <a href="product-details.html">Vestido Midi Champagne</a>
+                    </h2>
+                    <p class="cs_light cs_primary_color mb-0">Tamanho: 38</p>
+                    <p class="cs_product_price cs_fs_24 cs_primary_color cs_medium cs_accent_color">R$ 549,00</p>
+                    <div class="cs_quantity cs_style_1" data-todo="backend-cart-quantity">
+                      <button type="button" class="cs_quantity_button cs_decrement" aria-label="Diminuir quantidade">−</button>
+                      <span class="cs_quantity_input cs_primary_color cs_medium">1</span>
+                      <button type="button" class="cs_quantity_button cs_increment" aria-label="Aumentar quantidade">+</button>
+                    </div>
+                    <button type="button" class="cs_product_card_close cart_remove_btn" data-todo="backend-cart-remove" aria-label="Remover item">×</button>
+                  </div>
+                </div>
+              </li>              <li>
+                <div class="cs_product_card cs_style_11 cs_radius_10">
+                  <a href="product-details.html" class="cs_product_thumb">
+                    <img src="assets/images/fit/produto_01.png" alt="Top Canelado Vinho Rosé">
+                  </a>
+                  <div class="cs_product_card_right">
+                    <div class="cs_product_category text-uppercase cs_fs_14 cs_light">
+                      <a href="fit.html">ÉLEVRA FIT</a>
+                    </div>
+                    <h2 class="cs_product_title cs_fs_24 cs_medium cs_secondary_font">
+                      <a href="product-details.html">Top Canelado Vinho Rosé</a>
+                    </h2>
+                    <p class="cs_light cs_primary_color mb-0">Tamanho: M</p>
+                    <p class="cs_product_price cs_fs_24 cs_primary_color cs_medium cs_accent_color">R$ 169,00</p>
+                    <div class="cs_quantity cs_style_1" data-todo="backend-cart-quantity">
+                      <button type="button" class="cs_quantity_button cs_decrement" aria-label="Diminuir quantidade">−</button>
+                      <span class="cs_quantity_input cs_primary_color cs_medium">2</span>
+                      <button type="button" class="cs_quantity_button cs_increment" aria-label="Aumentar quantidade">+</button>
+                    </div>
+                    <button type="button" class="cs_product_card_close cart_remove_btn" data-todo="backend-cart-remove" aria-label="Remover item">×</button>
+                  </div>
+                </div>
+              </li>              <li>
+                <div class="cs_product_card cs_style_11 cs_radius_10">
+                  <a href="product-details.html" class="cs_product_thumb">
+                    <img src="assets/images/make/produto_01.png" alt="Base Sérum Champagne">
+                  </a>
+                  <div class="cs_product_card_right">
+                    <div class="cs_product_category text-uppercase cs_fs_14 cs_light">
+                      <a href="make.html">ÉLEVRA MAKE</a>
+                    </div>
+                    <h2 class="cs_product_title cs_fs_24 cs_medium cs_secondary_font">
+                      <a href="product-details.html">Base Sérum Champagne</a>
+                    </h2>
+                    <p class="cs_light cs_primary_color mb-0">Tamanho: Único</p>
+                    <p class="cs_product_price cs_fs_24 cs_primary_color cs_medium cs_accent_color">R$ 189,00</p>
+                    <div class="cs_quantity cs_style_1" data-todo="backend-cart-quantity">
+                      <button type="button" class="cs_quantity_button cs_decrement" aria-label="Diminuir quantidade">−</button>
+                      <span class="cs_quantity_input cs_primary_color cs_medium">1</span>
+                      <button type="button" class="cs_quantity_button cs_increment" aria-label="Aumentar quantidade">+</button>
+                    </div>
+                    <button type="button" class="cs_product_card_close cart_remove_btn" data-todo="backend-cart-remove" aria-label="Remover item">×</button>
+                  </div>
+                </div>
+              </li>          </ul>
+        </div>
+        <div class="col-xxl-4 col-lg-5">
+          <form action="checkout.html" class="cs_order_card cs_accent_light_bg cs_radius_10" data-todo="backend-cart-checkout">
+            <h3 class="cs_order_card_title cs_fs_24 cs_medium cs_secondary_font">Resumo do pedido</h3>
+            <h4 class="cs_coupon_title cs_semibold cs_fs_16 cs_secondary_font">Calcular frete</h4>
+            <p class="cs_coupon_subtitle cs_light">Informe seu CEP para ver opções de entrega.</p>
+            <div class="cs_coupon_form">
+              <input type="text" class="cs_coupon_input cs_light" placeholder="00000-000" id="cep_input" maxlength="9" data-todo="backend-shipping">
+              <button class="cs_btn cs_style_1 cs_fs_18 cs_coupon_btn cs_medium" type="button" id="cep_calc_btn"><span>Calcular</span></button>
+            </div>
+            <p class="cs_light cs_fs_14 cs_ternary_color" style="margin-top: 8px;"><a href="#" class="cs_accent_color">Não sei meu CEP</a></p>
+            <div class="cs_height_30 cs_height_lg_24"></div>
+            <h4 class="cs_coupon_title cs_semibold cs_fs_16 cs_secondary_font">Cupom de desconto</h4>
+            <p class="cs_coupon_subtitle cs_light">Insira seu código promocional.</p>
+            <div class="cs_coupon_form">
+              <input type="text" class="cs_coupon_input cs_light" placeholder="Digite seu cupom" data-todo="backend-coupon">
+              <button class="cs_btn cs_style_2 cs_fs_18 cs_coupon_btn cs_medium" type="button"><span>Aplicar</span></button>
+            </div>
+            <div class="cs_height_40 cs_height_lg_30"></div>
+            <ul class="cs_card_price_list cs_mp_0">
+              <li><span class="cs_light">Subtotal (4 itens)</span><span class="cs_semibold cs_primary_color">R$ 1.076,00</span></li>
+              <li><span class="cs_light">Frete</span><span class="cs_semibold cs_primary_color" id="shipping_value">A calcular</span></li>
+              <li class="cs_total_price"><span class="cs_medium cs_fs_24 cs_primary_color">Total</span><span class="cs_medium cs_fs_24 cs_primary_color" id="total_value">R$ 1.076,00</span></li>
+            </ul>
+            <div class="cs_height_30 cs_height_lg_24"></div>
+            <details style="margin-bottom: 24px;">
+              <summary class="cs_light cs_primary_color" style="cursor: pointer; font-weight: 500;">Adicionar observação ao pedido (opcional)</summary>
+              <textarea cols="30" rows="3" class="cs_order_note_input cs_light" placeholder="Instruções de entrega, mensagem para presente, etc." style="margin-top: 12px;"></textarea>
+            </details>
+            <button class="cs_btn cs_style_1 cs_fs_18 w-100" type="submit"><span>IR PARA CHECKOUT</span></button>
+            <div class="cs_height_16 cs_height_lg_16"></div>
+            <a href="shop.html" class="cs_text_btn cs_accent_color cs_medium" style="display: block; text-align: center; font-size: 14px;">← Continuar comprando</a>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_70"></div><!-- Start Footer Section -->
+    <footer class="cs_footer cs_style_1 cs_primary_color cs_light cs_white_bg">
+      <div class="cs_height_100 cs_height_lg_60"></div>
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 48px;">
+          <img src="assets/images/elevra-logo.svg" alt="Élevra" style="height: 44px; width: auto;">
+        </div>
+        <div class="cs_footer_row" style="justify-content: center;">
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Explorar</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="moda.html">Moda</a></li>
+                <li><a href="fit.html">Fit</a></li>
+                <li><a href="make.html">Make</a></li>
+                <li><a href="blog-grid.html">Blog</a></li>
+                <li><a href="#">Sobre</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Minha Conta</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="login.html">Entrar</a></li>
+                <li><a href="signup.html">Cadastrar</a></li>
+                <li><a href="wishlist.html">Favoritos</a></li>
+                <li><a href="#">Meus Pedidos</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs_footer_col">
+            <div class="cs_footer_widget">
+              <h2 class="cs_widget_title cs_secondary_font cs_semibold cs_fs_16 text-uppercase">Atendimento</h2>
+              <ul class="cs_menu_widget cs_mp_0">
+                <li><a href="#">Fale Conosco</a></li>
+                <li><a href="#">Envio e Trocas</a></li>
+                <li><a href="#">Dúvidas Frequentes</a></li>
+                <li><a href="mailto:atendimento@elevra.com.br">atendimento@elevra.com.br</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="cs_bottom_footer" style="text-align: center; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(110,77,85,0.12);">
+          <div style="margin-bottom: 16px;">
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" style="margin: 0 10px; font-size: 18px;"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+          <ul class="cs_footer_links cs_mp_0 cs_fs_14" style="justify-content: center;">
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos e Condições</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs_height_60 cs_height_lg_40"></div>
+    </footer>
+    <!-- End Footer Section -->
+    <!-- Script -->
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/jquery.slick.min.js"></script>
+    <script src="assets/js/select2.min.js"></script>
+    <script src="assets/js/main.js"></script>    <script>
+      // Remover item da sacola: placeholder front-only.
+      // TODO backend: trocar handler por DELETE /api/cart/items/:id e recalcular subtotal/frete/total via response.
+      (function() {
+        document.querySelectorAll('.cart_remove_btn').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var li = btn.closest('li');
+            if (li) li.style.display = 'none';
+          });
+        });
+
+        var clearBtn = document.getElementById('cart_clear_all');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function() {
+            if (confirm('Tem certeza que deseja limpar sua sacola?')) {
+              document.querySelectorAll('.cs_cart_list > li').forEach(function(li) {
+                li.style.display = 'none';
+              });
+            }
+          });
+        }
+
+        document.querySelectorAll('.cs_quantity').forEach(function(quantity) {
+          var input = quantity.querySelector('.cs_quantity_input');
+          var decrement = quantity.querySelector('.cs_decrement');
+          var increment = quantity.querySelector('.cs_increment');
+          if (!input) return;
+          if (decrement) decrement.addEventListener('click', function() {
+            var current = parseInt(input.textContent, 10) || 1;
+            input.textContent = Math.max(1, current - 1);
+          });
+          if (increment) increment.addEventListener('click', function() {
+            var current = parseInt(input.textContent, 10) || 1;
+            input.textContent = current + 1;
+          });
+        });
+
+        var cepInput = document.getElementById('cep_input');
+        if (cepInput) {
+          cepInput.addEventListener('input', function(e) {
+            var v = e.target.value.replace(/\D/g, '').slice(0, 8);
+            if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
+            e.target.value = v;
+          });
+        }
+      })();
+    </script>  </body>
+</html>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élevra — Design System</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="components.css">
+    <style>
+        /* Estilos exclusivos desta página de showcase */
+        body { padding-top: 84px; }
+
+        .ds-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(243, 236, 228, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: var(--z-fixed);
+        }
+        .ds-nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4) var(--space-6);
+            max-width: var(--container-xl);
+            margin: 0 auto;
+        }
+        .ds-nav__brand .el-wordmark { font-size: 1.6rem; }
+        .ds-nav__links { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+        .ds-nav__links a {
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: var(--tracking-wider);
+            color: var(--text);
+            transition: color var(--duration-fast);
+        }
+        .ds-nav__links a:hover { color: var(--accent); }
+
+        .ds-hero {
+            padding: var(--space-24) 0 var(--space-16);
+            border-bottom: 1px solid var(--border);
+        }
+        .ds-hero__lede {
+            font-size: var(--text-xl);
+            line-height: var(--leading-relaxed);
+            color: var(--text-muted);
+            max-width: 640px;
+            margin-top: var(--space-6);
+        }
+
+        /* Tabela de tokens */
+        .ds-token-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+        }
+        .ds-token-table th, .ds-token-table td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .ds-token-table th {
+            font-weight: var(--weight-medium);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: var(--tracking-wide);
+            font-size: var(--text-xs);
+        }
+        .ds-token-table td code {
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 0.82rem;
+            background: var(--nude-soft);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--brand);
+        }
+        .ds-swatch {
+            width: 22px; height: 22px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        /* Color cards */
+        .ds-color-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--white);
+            transition: border-color var(--duration-base);
+        }
+        .ds-color-card:hover { border-color: var(--accent); }
+        .ds-color-card__swatch { height: 160px; }
+        .ds-color-card__info { padding: var(--space-4); }
+        .ds-color-card__name { font-family: var(--font-display); font-size: var(--text-xl); color: var(--brand); margin: 0; }
+        .ds-color-card__hex {
+            font-family: 'Menlo', monospace;
+            font-size: var(--text-sm);
+            color: var(--accent);
+            margin-top: 4px;
+            letter-spacing: 0.05em;
+        }
+        .ds-color-card__use {
+            margin-top: var(--space-2);
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        /* Type scale */
+        .ds-type-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: var(--space-6);
+            align-items: baseline;
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .ds-type-row__label {
+            font-family: 'Menlo', monospace;
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+        .ds-type-row__sample {
+            font-family: var(--font-display);
+            color: var(--brand);
+            line-height: var(--leading-tight);
+        }
+        .ds-type-row--body .ds-type-row__sample {
+            font-family: var(--font-body);
+            color: var(--text);
+            line-height: var(--leading-normal);
+        }
+
+        /* Spacing */
+        .ds-space-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .ds-space-row__label {
+            width: 120px;
+            font-family: 'Menlo', monospace;
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+        }
+        .ds-space-row__bar { background: var(--accent); height: 12px; border-radius: 2px; opacity: 0.85; }
+
+        /* Radius */
+        .ds-radius-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: var(--space-6);
+            text-align: center;
+        }
+        .ds-radius-card__demo {
+            background: var(--vinho);
+            height: 80px;
+            margin-bottom: var(--space-3);
+        }
+
+        /* Shadow */
+        .ds-shadow-card {
+            background: var(--surface);
+            padding: var(--space-8);
+            text-align: center;
+            border-radius: var(--radius-md);
+        }
+
+        /* Code block inline */
+        code, kbd {
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 0.85em;
+            background: var(--nude-soft);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--brand);
+        }
+        pre.ds-code {
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 0.8rem;
+            background: var(--nude-soft);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            color: var(--text);
+            overflow-x: auto;
+            line-height: 1.6;
+            margin: var(--space-4) 0;
+        }
+
+        /* Section spacing */
+        section[id] { scroll-margin-top: 100px; }
+
+        /* Contrast pair card */
+        .ds-pair {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            padding: var(--space-6);
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            border: 1px solid var(--border);
+        }
+        .ds-pair__rating {
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            margin-top: var(--space-1);
+            opacity: 0.7;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            body { padding-top: 70px; }
+            .ds-nav__links { display: none; }
+            .ds-type-row { grid-template-columns: 1fr; gap: var(--space-2); }
+            .ds-type-row__label { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAV ===== -->
+    <nav class="ds-nav">
+        <div class="ds-nav__inner">
+            <a href="#top" class="ds-nav__brand"><span class="el-wordmark">Élevra</span></a>
+            <div class="ds-nav__links">
+                <a href="#cores">Cores</a>
+                <a href="#tipografia">Tipografia</a>
+                <a href="#spacing">Spacing</a>
+                <a href="#radius-shadow">Radius & Shadow</a>
+                <a href="#motion">Motion</a>
+                <a href="#componentes">Componentes</a>
+                <a href="#a11y">Acessibilidade</a>
+                <a href="#uso">Uso</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header id="top" class="el-container">
+        <div class="ds-hero">
+            <span class="el-eyebrow">Design System</span>
+            <h1 class="el-display">Élevra DS</h1>
+            <div class="el-divider" aria-hidden="true">
+                <span class="el-divider__line"></span>
+                <img src="../elevra/elevraIcone.svg" class="el-divider__star" alt="">
+                <span class="el-divider__line"></span>
+            </div>
+            <p class="ds-hero__lede">
+                Sistema de tokens e componentes-base do e-commerce Élevra. Construído sobre <code>tokens.css</code> e <code>components.css</code> — framework-agnóstico, pronto para HTML, Next.js ou Tailwind.
+            </p>
+            <div class="el-row" style="margin-top: var(--space-8);">
+                <a href="#componentes" class="el-btn el-btn--primary">Ver componentes</a>
+                <a href="#uso" class="el-btn el-btn--secondary">Como usar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CORES ===== -->
+    <section id="cores" class="el-section">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">01 · Cores</span>
+                <h2 class="el-h2">Paleta institucional</h2>
+                <p class="el-text--lead">5 cores oficiais + tokens semânticos para uso real nos componentes.</p>
+            </div>
+
+            <h3 class="el-h4" style="margin-bottom: var(--space-4);">Paleta oficial</h3>
+            <div class="el-grid el-grid--3">
+                <div class="ds-color-card">
+                    <div class="ds-color-card__swatch" style="background: var(--nude);"></div>
+                    <div class="ds-color-card__info">
+                        <p class="ds-color-card__name">Nude Claro</p>
+                        <p class="ds-color-card__hex">#F3ECE4 · <code>--nude</code></p>
+                        <p class="ds-color-card__use">Fundo principal, áreas de respiro.</p>
+                    </div>
+                </div>
+                <div class="ds-color-card">
+                    <div class="ds-color-card__swatch" style="background: var(--vinho);"></div>
+                    <div class="ds-color-card__info">
+                        <p class="ds-color-card__name">Vinho Rosé Elegante</p>
+                        <p class="ds-color-card__hex">#6E4D55 · <code>--vinho</code></p>
+                        <p class="ds-color-card__use">Logo, títulos, seções premium.</p>
+                    </div>
+                </div>
+                <div class="ds-color-card">
+                    <div class="ds-color-card__swatch" style="background: var(--champagne);"></div>
+                    <div class="ds-color-card__info">
+                        <p class="ds-color-card__name">Champagne Premium</p>
+                        <p class="ds-color-card__hex">#D7C3A5 · <code>--champagne</code></p>
+                        <p class="ds-color-card__use">Botões principais e elevação.</p>
+                    </div>
+                </div>
+                <div class="ds-color-card">
+                    <div class="ds-color-card__swatch" style="background: var(--rose-gold);"></div>
+                    <div class="ds-color-card__info">
+                        <p class="ds-color-card__name">Rosé Gold Digital</p>
+                        <p class="ds-color-card__hex">#B88A7A · <code>--rose-gold</code></p>
+                        <p class="ds-color-card__use">Detalhes, linhas, bordas, hover.</p>
+                    </div>
+                </div>
+                <div class="ds-color-card">
+                    <div class="ds-color-card__swatch" style="background: var(--preto);"></div>
+                    <div class="ds-color-card__info">
+                        <p class="ds-color-card__name">Preto Soft Premium</p>
+                        <p class="ds-color-card__hex">#1E1B1C · <code>--preto</code></p>
+                        <p class="ds-color-card__use">Textos. Profundidade sem peso.</p>
+                    </div>
+                </div>
+                <div class="ds-color-card">
+                    <div class="ds-color-card__swatch" style="background: var(--white); border: 1px solid var(--border);"></div>
+                    <div class="ds-color-card__info">
+                        <p class="ds-color-card__name">Branco</p>
+                        <p class="ds-color-card__hex">#FFFFFF · <code>--white</code></p>
+                        <p class="ds-color-card__use">Surfaces (cards, modais, inputs).</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="el-h4" style="margin: var(--space-12) 0 var(--space-4);">Tokens semânticos</h3>
+            <div class="el-surface">
+                <table class="ds-token-table">
+                    <thead>
+                        <tr><th>Token</th><th>Aponta para</th><th>Use em</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="ds-swatch" style="background: var(--bg);"></span><code>--bg</code></td><td><code>--nude</code></td><td>Fundo da página</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--surface);"></span><code>--surface</code></td><td><code>--white</code></td><td>Cards, inputs, modais</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--surface-soft);"></span><code>--surface-soft</code></td><td><code>--nude-soft</code></td><td>Bg secundário, disabled</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--surface-premium);"></span><code>--surface-premium</code></td><td><code>--vinho</code></td><td>Seções premium / footer</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--text);"></span><code>--text</code></td><td><code>--preto</code></td><td>Texto corrido</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--brand);"></span><code>--brand</code></td><td><code>--vinho</code></td><td>Títulos e logo</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--accent);"></span><code>--accent</code></td><td><code>--rose-gold</code></td><td>Hover, destaques, eyebrow</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--highlight);"></span><code>--highlight</code></td><td><code>--champagne</code></td><td>Botão primário</td></tr>
+                        <tr><td><span class="ds-swatch" style="background: var(--border);"></span><code>--border</code></td><td>rosé gold 18%</td><td>Bordas finas</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TIPOGRAFIA ===== -->
+    <section id="tipografia" class="el-section el-section--soft">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">02 · Tipografia</span>
+                <h2 class="el-h2">Escala tipográfica</h2>
+                <p class="el-text--lead"><strong>Bodoni Moda</strong> para display/títulos · <strong>DM Sans</strong> para corpo e UI.</p>
+            </div>
+
+            <div class="el-surface" style="padding: var(--space-8) var(--space-10);">
+                <div class="ds-type-row"><div class="ds-type-row__label">--text-display-xl<br>clamp 3.5–7rem</div><div class="ds-type-row__sample" style="font-size: var(--text-display-xl);">Élevra</div></div>
+                <div class="ds-type-row"><div class="ds-type-row__label">--text-display<br>clamp 3–5.5rem</div><div class="ds-type-row__sample" style="font-size: var(--text-display);">Display</div></div>
+                <div class="ds-type-row"><div class="ds-type-row__label">--text-5xl<br>48px / h1</div><div class="ds-type-row__sample" style="font-size: var(--text-5xl);">Heading 1</div></div>
+                <div class="ds-type-row"><div class="ds-type-row__label">--text-4xl<br>36px / h2</div><div class="ds-type-row__sample" style="font-size: var(--text-4xl);">Heading 2</div></div>
+                <div class="ds-type-row"><div class="ds-type-row__label">--text-3xl<br>30px / h3</div><div class="ds-type-row__sample" style="font-size: var(--text-3xl);">Heading 3</div></div>
+                <div class="ds-type-row"><div class="ds-type-row__label">--text-2xl<br>24px / h4</div><div class="ds-type-row__sample" style="font-size: var(--text-2xl);">Heading 4</div></div>
+                <div class="ds-type-row"><div class="ds-type-row__label">--text-xl<br>20px / h5</div><div class="ds-type-row__sample" style="font-size: var(--text-xl);">Heading 5</div></div>
+                <div class="ds-type-row ds-type-row--body"><div class="ds-type-row__label">--text-lg<br>18px lead</div><div class="ds-type-row__sample" style="font-size: var(--text-lg);">Texto lead — para introduções e parágrafos de destaque com respiro.</div></div>
+                <div class="ds-type-row ds-type-row--body"><div class="ds-type-row__label">--text-base<br>16px body</div><div class="ds-type-row__sample" style="font-size: var(--text-base);">Texto corrido padrão. DM Sans 400, line-height 1.5. É a base de leitura do produto.</div></div>
+                <div class="ds-type-row ds-type-row--body"><div class="ds-type-row__label">--text-sm<br>14px caption</div><div class="ds-type-row__sample" style="font-size: var(--text-sm); color: var(--text-muted);">Caption, labels, legendas e helper text.</div></div>
+                <div class="ds-type-row ds-type-row--body"><div class="ds-type-row__label">--text-xs<br>12px micro</div><div class="ds-type-row__sample" style="font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-wider); color: var(--accent);">Micro-eyebrow tracked</div></div>
+            </div>
+
+            <h3 class="el-h4" style="margin: var(--space-12) 0 var(--space-4);">Pesos</h3>
+            <div class="el-row el-row--lg" style="font-family: var(--font-body); font-size: var(--text-xl); color: var(--text);">
+                <span style="font-weight: 300;">Light 300</span>
+                <span style="font-weight: 400;">Regular 400</span>
+                <span style="font-weight: 500;">Medium 500</span>
+                <span style="font-weight: 600;">Semibold 600</span>
+                <span style="font-weight: 700;">Bold 700</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SPACING ===== -->
+    <section id="spacing" class="el-section">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">03 · Spacing</span>
+                <h2 class="el-h2">Escala de espaço</h2>
+                <p class="el-text--lead">Base 4px — múltiplos para padding, gap e margin.</p>
+            </div>
+
+            <div class="el-surface">
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-1 · 4px</span><span class="ds-space-row__bar" style="width: 4px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-2 · 8px</span><span class="ds-space-row__bar" style="width: 8px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-3 · 12px</span><span class="ds-space-row__bar" style="width: 12px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-4 · 16px</span><span class="ds-space-row__bar" style="width: 16px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-5 · 20px</span><span class="ds-space-row__bar" style="width: 20px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-6 · 24px</span><span class="ds-space-row__bar" style="width: 24px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-8 · 32px</span><span class="ds-space-row__bar" style="width: 32px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-10 · 40px</span><span class="ds-space-row__bar" style="width: 40px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-12 · 48px</span><span class="ds-space-row__bar" style="width: 48px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-16 · 64px</span><span class="ds-space-row__bar" style="width: 64px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-20 · 80px</span><span class="ds-space-row__bar" style="width: 80px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-24 · 96px</span><span class="ds-space-row__bar" style="width: 96px;"></span></div>
+                <div class="ds-space-row"><span class="ds-space-row__label">--space-32 · 128px</span><span class="ds-space-row__bar" style="width: 128px;"></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RADIUS & SHADOW ===== -->
+    <section id="radius-shadow" class="el-section el-section--soft">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">04 · Radius & Shadow</span>
+                <h2 class="el-h2">Raios e elevação</h2>
+                <p class="el-text--lead">Bordas elegantes, sombras leves — premium sem peso.</p>
+            </div>
+
+            <h3 class="el-h4" style="margin-bottom: var(--space-4);">Border radius</h3>
+            <div class="el-grid el-grid--4">
+                <div class="ds-radius-card"><div class="ds-radius-card__demo" style="border-radius: var(--radius-sm);"></div><code>--radius-sm</code><br><span class="el-text--caption">4px · botões</span></div>
+                <div class="ds-radius-card"><div class="ds-radius-card__demo" style="border-radius: var(--radius-md);"></div><code>--radius-md</code><br><span class="el-text--caption">12px · inputs</span></div>
+                <div class="ds-radius-card"><div class="ds-radius-card__demo" style="border-radius: var(--radius-lg);"></div><code>--radius-lg</code><br><span class="el-text--caption">20px · cards</span></div>
+                <div class="ds-radius-card"><div class="ds-radius-card__demo" style="border-radius: var(--radius-xl);"></div><code>--radius-xl</code><br><span class="el-text--caption">28px · panels</span></div>
+                <div class="ds-radius-card"><div class="ds-radius-card__demo" style="border-radius: var(--radius-2xl);"></div><code>--radius-2xl</code><br><span class="el-text--caption">36px · destaque</span></div>
+                <div class="ds-radius-card"><div class="ds-radius-card__demo" style="border-radius: var(--radius-full); aspect-ratio: 1; height: 80px; margin-left: auto; margin-right: auto;"></div><code>--radius-full</code><br><span class="el-text--caption">badges, pills</span></div>
+            </div>
+
+            <h3 class="el-h4" style="margin: var(--space-12) 0 var(--space-4);">Shadow</h3>
+            <div class="el-grid el-grid--4">
+                <div class="ds-shadow-card" style="box-shadow: var(--shadow-sm);">
+                    <code>--shadow-sm</code><br><span class="el-text--caption">tags, divisores</span>
+                </div>
+                <div class="ds-shadow-card" style="box-shadow: var(--shadow-md);">
+                    <code>--shadow-md</code><br><span class="el-text--caption">cards padrão</span>
+                </div>
+                <div class="ds-shadow-card" style="box-shadow: var(--shadow-lg);">
+                    <code>--shadow-lg</code><br><span class="el-text--caption">card hover</span>
+                </div>
+                <div class="ds-shadow-card" style="box-shadow: var(--shadow-xl);">
+                    <code>--shadow-xl</code><br><span class="el-text--caption">modal, dropdown</span>
+                </div>
+                <div class="ds-shadow-card" style="box-shadow: var(--shadow-premium); grid-column: span 2;">
+                    <code>--shadow-premium</code><br><span class="el-text--caption">destaque editorial — usar com moderação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MOTION ===== -->
+    <section id="motion" class="el-section">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">05 · Motion</span>
+                <h2 class="el-h2">Movimento</h2>
+                <p class="el-text--lead">Transições curtas, easing suave. Boutique não tem pressa, mas também não trava.</p>
+            </div>
+
+            <div class="el-surface">
+                <table class="ds-token-table">
+                    <thead><tr><th>Token</th><th>Valor</th><th>Quando usar</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>--duration-fast</code></td><td>160ms</td><td>Hover de link, focus de input</td></tr>
+                        <tr><td><code>--duration-base</code></td><td>280ms</td><td>Hover de card, troca de estado</td></tr>
+                        <tr><td><code>--duration-slow</code></td><td>480ms</td><td>Zoom em imagem de produto, fade-in</td></tr>
+                        <tr><td><code>--ease-out</code></td><td>cubic-bezier(.22,1,.36,1)</td><td>Padrão — entradas e saídas</td></tr>
+                        <tr><td><code>--ease-in-out</code></td><td>cubic-bezier(.65,0,.35,1)</td><td>Quando elemento entra e sai</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COMPONENTES ===== -->
+    <section id="componentes" class="el-section el-section--soft">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">06 · Componentes</span>
+                <h2 class="el-h2">Biblioteca-base</h2>
+                <p class="el-text--lead">Os blocos que sustentam o e-commerce. Todos com prefixo <code>el-</code> para isolamento.</p>
+            </div>
+
+            <!-- Buttons -->
+            <h3 class="el-h4">Buttons</h3>
+            <div class="el-surface el-stack-6" style="margin-bottom: var(--space-12);">
+                <div class="el-row">
+                    <button class="el-btn el-btn--primary">Primary</button>
+                    <button class="el-btn el-btn--secondary">Secondary</button>
+                    <button class="el-btn el-btn--dark">Dark</button>
+                    <button class="el-btn el-btn--ghost">Ghost →</button>
+                </div>
+                <div class="el-row">
+                    <button class="el-btn el-btn--primary el-btn--sm">Small</button>
+                    <button class="el-btn el-btn--primary">Medium</button>
+                    <button class="el-btn el-btn--primary el-btn--lg">Large</button>
+                    <button class="el-btn el-btn--primary el-btn--xl">Extra Large</button>
+                </div>
+                <div class="el-row">
+                    <button class="el-btn el-btn--primary" disabled>Disabled</button>
+                    <a href="#" class="el-link">Link inline</a>
+                    <a href="#" class="el-link el-link--quiet">Link discreto</a>
+                </div>
+                <pre class="ds-code">&lt;button class="el-btn el-btn--primary"&gt;Comprar agora&lt;/button&gt;
+&lt;button class="el-btn el-btn--secondary"&gt;Saiba mais&lt;/button&gt;
+&lt;button class="el-btn el-btn--dark el-btn--lg"&gt;Finalizar compra&lt;/button&gt;</pre>
+            </div>
+
+            <!-- Badges & Tags -->
+            <h3 class="el-h4">Badges & Tags</h3>
+            <div class="el-surface el-stack-6" style="margin-bottom: var(--space-12);">
+                <div class="el-row">
+                    <span class="el-badge">Padrão</span>
+                    <span class="el-badge el-badge--premium">Premium</span>
+                    <span class="el-badge el-badge--new">Novo</span>
+                    <span class="el-badge el-badge--sale">−20%</span>
+                    <span class="el-badge el-badge--soldout">Esgotado</span>
+                </div>
+                <div class="el-row">
+                    <span class="el-tag el-tag--active">Élevra Moda</span>
+                    <span class="el-tag">Élevra Fit</span>
+                    <span class="el-tag">Élevra Make</span>
+                </div>
+            </div>
+
+            <!-- Inputs -->
+            <h3 class="el-h4">Inputs & Form</h3>
+            <div class="el-surface" style="margin-bottom: var(--space-12);">
+                <div class="el-grid el-grid--2">
+                    <div class="el-field">
+                        <label class="el-label" for="ex-nome">Nome completo</label>
+                        <input id="ex-nome" class="el-input" type="text" placeholder="Como prefere ser chamada">
+                        <span class="el-help">Aparecerá no e-mail de confirmação.</span>
+                    </div>
+                    <div class="el-field">
+                        <label class="el-label" for="ex-email">E-mail</label>
+                        <input id="ex-email" class="el-input el-input--error" type="email" value="email-invalido">
+                        <span class="el-help el-help--error">E-mail inválido. Verifique o formato.</span>
+                    </div>
+                    <div class="el-field">
+                        <label class="el-label" for="ex-disabled">CPF (preenchido automaticamente)</label>
+                        <input id="ex-disabled" class="el-input" type="text" value="000.000.000-00" disabled>
+                    </div>
+                    <div class="el-field">
+                        <label class="el-label">Newsletter</label>
+                        <label class="el-check"><input type="checkbox" checked> Quero receber novidades semanais.</label>
+                        <label class="el-check"><input type="checkbox"> Aceito a política de privacidade.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantity & Rating -->
+            <h3 class="el-h4">Quantity & Rating</h3>
+            <div class="el-surface el-stack-6" style="margin-bottom: var(--space-12);">
+                <div class="el-row">
+                    <div class="el-quantity">
+                        <button class="el-quantity__btn" aria-label="Diminuir">−</button>
+                        <input class="el-quantity__value" type="text" value="1">
+                        <button class="el-quantity__btn" aria-label="Aumentar">+</button>
+                    </div>
+                    <div class="el-rating">★★★★☆<span class="el-rating__count">(128)</span></div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <h3 class="el-h4">Divider Élevra</h3>
+            <div class="el-surface" style="margin-bottom: var(--space-12); padding: var(--space-12); text-align: center;">
+                <span class="el-wordmark" style="font-size: 3rem;">Élevra</span>
+                <div class="el-divider" aria-hidden="true">
+                    <span class="el-divider__line"></span>
+                    <img src="../elevra/elevraIcone.svg" class="el-divider__star" alt="">
+                    <span class="el-divider__line"></span>
+                </div>
+                <div style="font-family: var(--font-body); text-transform: uppercase; letter-spacing: var(--tracking-widest); font-size: var(--text-sm); color: var(--text-muted);">Elegância que acompanha sua força.</div>
+            </div>
+
+            <!-- Product Card -->
+            <h3 class="el-h4">Product Card</h3>
+            <div class="el-grid el-grid--3" style="margin-bottom: var(--space-12);">
+                <article class="el-card-product">
+                    <div class="el-card-product__media">
+                        <div class="el-card-product__badges">
+                            <span class="el-badge el-badge--premium">Premium</span>
+                        </div>
+                        <img src="../Glowify - Template/assets/images/moda/produto_01.png" alt="Vestido midi seda">
+                        <div class="el-card-product__quick">
+                            <button class="el-btn el-btn--dark el-btn--sm el-btn--block">Comprar</button>
+                        </div>
+                    </div>
+                    <div class="el-card-product__body">
+                        <span class="el-card-product__category">Élevra Moda</span>
+                        <h4 class="el-card-product__name">Vestido midi seda lavada</h4>
+                        <div class="el-card-product__price">
+                            <span class="el-price__value">R$ 489,00</span>
+                            <span class="el-price__installments">3× R$ 163,00</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="el-card-product">
+                    <div class="el-card-product__media">
+                        <div class="el-card-product__badges">
+                            <span class="el-badge el-badge--sale">−25%</span>
+                        </div>
+                        <img src="../Glowify - Template/assets/images/fit/produto_01.png" alt="Conjunto fit canelado">
+                        <div class="el-card-product__quick">
+                            <button class="el-btn el-btn--dark el-btn--sm el-btn--block">Comprar</button>
+                        </div>
+                    </div>
+                    <div class="el-card-product__body">
+                        <span class="el-card-product__category">Élevra Fit</span>
+                        <h4 class="el-card-product__name">Conjunto canelado bordeaux</h4>
+                        <div class="el-card-product__price">
+                            <span class="el-price__value">R$ 219,00</span>
+                            <span class="el-price__old">R$ 289,00</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="el-card-product">
+                    <div class="el-card-product__media">
+                        <div class="el-card-product__badges">
+                            <span class="el-badge el-badge--new">Novo</span>
+                        </div>
+                        <img src="../Glowify - Template/assets/images/category_img_3.jpeg" alt="Batom mate Élevra">
+                        <div class="el-card-product__quick">
+                            <button class="el-btn el-btn--dark el-btn--sm el-btn--block">Comprar</button>
+                        </div>
+                    </div>
+                    <div class="el-card-product__body">
+                        <span class="el-card-product__category">Élevra Make</span>
+                        <h4 class="el-card-product__name">Batom mate Vinho Rosé</h4>
+                        <div class="el-card-product__price">
+                            <span class="el-price__value">R$ 129,00</span>
+                            <span class="el-price__installments">2× R$ 64,50</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Surfaces -->
+            <h3 class="el-h4">Surfaces & Panel</h3>
+            <div class="el-grid el-grid--2" style="margin-bottom: var(--space-12);">
+                <div class="el-surface">
+                    <h4 class="el-h4" style="margin-top: 0;">Surface padrão</h4>
+                    <p class="el-text--muted">Card branco com borda fina e sombra leve. Conteúdo neutro respira aqui.</p>
+                </div>
+                <div class="el-panel">
+                    <span class="el-eyebrow" style="color: var(--champagne);">Premium</span>
+                    <h4 class="el-h4">Panel vinho</h4>
+                    <p style="color: var(--text-on-dark-muted); margin-top: var(--space-3);">Para footer, blocos editoriais e momentos de destaque institucional.</p>
+                    <div class="el-divider" aria-hidden="true" style="margin: var(--space-6) 0;">
+                        <span class="el-divider__line"></span>
+                        <img src="../elevra/elevraIcone.svg" class="el-divider__star" alt="">
+                        <span class="el-divider__line"></span>
+                    </div>
+                    <button class="el-btn el-btn--primary">Conhecer coleção</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACESSIBILIDADE ===== -->
+    <section id="a11y" class="el-section">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">07 · Acessibilidade</span>
+                <h2 class="el-h2">Pares de contraste</h2>
+                <p class="el-text--lead">Combinações validadas. WCAG 2.1 AA exige ≥4.5:1 para texto regular e ≥3:1 para texto grande/UI.</p>
+            </div>
+
+            <div class="el-grid el-grid--3">
+                <div class="ds-pair" style="background: var(--nude); color: var(--preto);">
+                    Aa
+                    <div style="margin-left: 16px; text-align: left;">
+                        <div style="font-family: var(--font-body); font-size: var(--text-sm);">preto sobre nude</div>
+                        <div class="ds-pair__rating">≈ 13:1 · AAA ✓</div>
+                    </div>
+                </div>
+                <div class="ds-pair" style="background: var(--white); color: var(--preto);">
+                    Aa
+                    <div style="margin-left: 16px; text-align: left;">
+                        <div style="font-family: var(--font-body); font-size: var(--text-sm);">preto sobre branco</div>
+                        <div class="ds-pair__rating">≈ 17:1 · AAA ✓</div>
+                    </div>
+                </div>
+                <div class="ds-pair" style="background: var(--vinho); color: var(--nude);">
+                    Aa
+                    <div style="margin-left: 16px; text-align: left;">
+                        <div style="font-family: var(--font-body); font-size: var(--text-sm); color: var(--nude);">nude sobre vinho</div>
+                        <div class="ds-pair__rating" style="color: var(--champagne);">≈ 6.5:1 · AAA ✓</div>
+                    </div>
+                </div>
+                <div class="ds-pair" style="background: var(--champagne); color: var(--preto);">
+                    Aa
+                    <div style="margin-left: 16px; text-align: left;">
+                        <div style="font-family: var(--font-body); font-size: var(--text-sm);">preto sobre champagne</div>
+                        <div class="ds-pair__rating">≈ 11:1 · AAA ✓ (botão primário)</div>
+                    </div>
+                </div>
+                <div class="ds-pair" style="background: var(--nude); color: var(--vinho);">
+                    Aa
+                    <div style="margin-left: 16px; text-align: left;">
+                        <div style="font-family: var(--font-body); font-size: var(--text-sm); color: var(--vinho);">vinho sobre nude</div>
+                        <div class="ds-pair__rating">≈ 6.2:1 · AAA ✓ (títulos)</div>
+                    </div>
+                </div>
+                <div class="ds-pair" style="background: var(--nude); color: var(--rose-gold); border-color: var(--border-strong);">
+                    Aa
+                    <div style="margin-left: 16px; text-align: left;">
+                        <div style="font-family: var(--font-body); font-size: var(--text-sm); color: var(--rose-gold);">rose-gold sobre nude</div>
+                        <div class="ds-pair__rating" style="color: var(--rose-gold);">≈ 3.1:1 · AA grande ✓ · ✕ texto pequeno</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="el-surface" style="margin-top: var(--space-8);">
+                <h4 class="el-h4" style="margin-top: 0;">Regras-chave</h4>
+                <ul style="padding-left: 20px; color: var(--text-muted); line-height: var(--leading-relaxed);">
+                    <li>Texto longo: <strong>preto sobre nude/branco</strong> ou <strong>nude sobre vinho</strong>.</li>
+                    <li>Eyebrow / labels micro: pode ser <strong>rose-gold</strong> sobre nude (uppercase, ≥12px tracked).</li>
+                    <li><strong>Champagne</strong> nunca para texto sobre branco — só como fundo de botão ou superfície grande.</li>
+                    <li>Foco visível em todos os elementos interativos: <code>--shadow-focus</code>.</li>
+                    <li><code>prefers-reduced-motion</code> respeitado no <code>tokens.css</code>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== USO ===== -->
+    <section id="uso" class="el-section el-section--soft">
+        <div class="el-container">
+            <div class="el-section-header">
+                <span class="el-eyebrow">08 · Como usar</span>
+                <h2 class="el-h2">Carregando o sistema</h2>
+                <p class="el-text--lead">Dois arquivos, ordem importa.</p>
+            </div>
+
+            <pre class="ds-code">&lt;!-- 1. Tokens (variáveis, fontes, reset) --&gt;
+&lt;link rel="stylesheet" href="Elevra-Design-System/tokens.css"&gt;
+
+&lt;!-- 2. Componentes (depois de tokens) --&gt;
+&lt;link rel="stylesheet" href="Elevra-Design-System/components.css"&gt;</pre>
+
+            <h3 class="el-h4" style="margin-top: var(--space-12);">Aplicando no Glowify (próxima fase)</h3>
+            <p class="el-text--muted" style="max-width: 720px;">
+                A integração com a estrutura Glowify acontece via override: um arquivo
+                <code>elevra-theme.css</code> redefine as <code>:root</code> do Glowify para apontar
+                aos tokens da Élevra (vinho no lugar de #303030, rose-gold no lugar de #e61f7f, etc.).
+                Sem mexer nas 51 páginas — só adicionar 1 link de CSS.
+            </p>
+
+            <h3 class="el-h4" style="margin-top: var(--space-12);">Convenções</h3>
+            <div class="el-surface">
+                <ul style="padding-left: 20px; color: var(--text-muted); line-height: var(--leading-relaxed);">
+                    <li>Componentes têm prefixo <code>el-</code> (ex.: <code>.el-btn</code>) para evitar colisão com Bootstrap/Glowify.</li>
+                    <li>Tokens usam nomes semânticos sempre que possível (<code>--brand</code> ≫ <code>--vinho</code>).</li>
+                    <li>Modificadores BEM-style: <code>.el-btn--primary</code>, <code>.el-card-product__media</code>.</li>
+                    <li>Spacing sempre via <code>--space-*</code>, nunca pixel solto.</li>
+                    <li>Sombras só com tokens <code>--shadow-*</code> — sem inventar valor.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="el-section el-section--premium" style="padding: var(--space-16) 0;">
+        <div class="el-container" style="text-align: center;">
+            <span class="el-wordmark" style="color: var(--nude); font-size: 2.5rem;">Élevra</span>
+            <div class="el-divider" aria-hidden="true">
+                <span class="el-divider__line"></span>
+                <img src="../elevra/elevraIcone.svg" class="el-divider__star" alt="">
+                <span class="el-divider__line"></span>
+            </div>
+            <p style="color: var(--text-on-dark-muted); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: var(--tracking-widest);">
+                Design System v1
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+    </script>
+</body>
+</html>

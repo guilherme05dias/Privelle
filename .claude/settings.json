@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Guilherme Dias/.claude/**)",
+      "Read(//c/Users/Guilherme Dias/Downloads/antigravity-awesome-skills-main/antigravity-awesome-skills-main/skills/vercel-deployment/**)",
+      "Read(//c/Users/Guilherme Dias/Downloads/antigravity-awesome-skills-main/antigravity-awesome-skills-main/skills/github-workflow-automation/**)",
+      "Bash(python _translate.py)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:8000/Glowify%20-%20Template/\")",
+      "Bash(curl -s \"http://localhost:8000/Glowify%20-%20Template/\")",
+      "Bash(python _gen_pages.py)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8000/moda.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8000/fit.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8000/Glowify%20-%20Template/moda.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8000/Glowify%20-%20Template/fit.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8000/Glowify%20-%20Template/assets/css/elevra-theme.css\")",
+      "Bash(grep \"\\\\.html$\")"
+    ]
+  }
+}

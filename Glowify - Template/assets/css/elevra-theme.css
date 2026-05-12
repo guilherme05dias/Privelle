@@ -1,0 +1,719 @@
+/* ============================================================
+   ÉLEVRA THEME — Override do Glowify
+   ------------------------------------------------------------
+   Carregar DEPOIS de style.css. NÃO altera os arquivos do Glowify.
+   Faz reskin via :root + ajustes pontuais nos seletores que
+   não usam variáveis (gradientes hardcoded, bg secundários).
+   ============================================================ */
+
+/* === 1. Importa fontes da Élevra ============================= */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* === 2. Sobrescreve os tokens do Glowify ===================== */
+:root {
+  /* Cores Glowify → paleta Élevra */
+  --primary:         #6E4D55;                      /* vinho — títulos, brand bg */
+  --secondary:       rgba(30, 27, 28, 0.85);       /* preto soft — texto */
+  --ternary:         rgba(30, 27, 28, 0.5);        /* texto faint */
+  --accent:          #B88A7A;                      /* rose-gold — links, hover, accent */
+  --accent-strong:   #5A3E45;                      /* vinho deep */
+  --accent-light:    #F3ECE4;                      /* nude */
+  --gray:            #F8F3EE;                      /* nude soft */
+  --border:          rgba(184, 138, 122, 0.25);    /* rose-gold faint */
+  --black:           #1E1B1C;                      /* preto soft */
+
+  /* Tokens auxiliares Élevra (extras para overrides pontuais) */
+  --el-nude:         #F3ECE4;
+  --el-vinho:        #6E4D55;
+  --el-champagne:    #D7C3A5;
+  --el-rose-gold:    #B88A7A;
+  --el-preto:        #1E1B1C;
+
+  /* Fontes Glowify → Élevra */
+  --primary-font:    "Bodoni Moda", "Playfair Display", Georgia, serif;
+  --secondary-font:  "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* === 3. Body & base ========================================== */
+body {
+  background-color: var(--accent-light);  /* nude */
+  color: var(--secondary);
+  font-family: var(--secondary-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--accent); color: var(--accent-light); }
+
+/* === 4. Tipografia ========================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--primary-font);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  color: var(--primary);
+}
+
+.cs_primary_font { font-family: var(--primary-font); font-weight: 500; }
+.cs_secondary_font { font-family: var(--secondary-font); }
+
+a:hover { color: var(--accent); }
+
+/* === 5. Botões ============================================== */
+.cs_btn.cs_style_1,
+.cs_btn.cs_style_2 {
+  font-family: var(--secondary-font);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+  border-radius: 4px;
+  transition: background-color 280ms cubic-bezier(.22,1,.36,1),
+              color 280ms cubic-bezier(.22,1,.36,1),
+              border-color 280ms cubic-bezier(.22,1,.36,1),
+              transform 280ms cubic-bezier(.22,1,.36,1);
+}
+
+/* Primary: champagne com texto vinho */
+.cs_btn.cs_style_1 {
+  background-color: var(--el-champagne);
+  color: var(--el-preto);
+  border: 1px solid var(--el-champagne);
+}
+.cs_btn.cs_style_1:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--accent-light);
+  transform: translateY(-2px);
+}
+/* Desativa o sweep ::after do Glowify — a transição suave já é feita via background-color */
+.cs_btn.cs_style_1::after,
+.cs_btn.cs_style_2::after {
+  display: none !important;
+}
+.cs_btn.cs_style_1.cs_color_1 {
+  background-color: var(--primary);
+  color: var(--accent-light);
+  border-color: var(--primary);
+}
+.cs_btn.cs_style_1.cs_color_1:hover {
+  background-color: var(--el-champagne);
+  border-color: var(--el-champagne);
+  color: var(--el-preto);
+  transform: translateY(-2px);
+}
+
+/* Secondary outline: vinho */
+.cs_btn.cs_style_2 {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  background-color: transparent;
+}
+.cs_btn.cs_style_2:hover {
+  background-color: var(--primary);
+  color: var(--accent-light);
+}
+
+/* === 5b. Category cards ===================================== */
+
+/* Primeiro card: posiciona a foto para não cortar a cabeça */
+.col-lg-4:first-child .cs_category.cs_style_1,
+.col-lg-4:first-child .cs_bg_filed {
+  background-position: center top !important;
+}
+
+/* Gradient overlay: escuro embaixo → transparente no topo */
+.cs_category.cs_style_1 {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 125% !important;
+}
+@media (max-width: 1400px) {
+  .cs_category.cs_style_1 {
+    padding-bottom: 130% !important;
+  }
+}
+.cs_category.cs_style_1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 17, 18, 0.85) 0%,
+    rgba(20, 17, 18, 0.55) 38%,
+    rgba(20, 17, 18, 0.10) 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Info: overlay fixado na base do card */
+.cs_category.cs_style_1 .cs_category_info {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 0 28px 32px !important;
+  text-align: left !important;
+  overflow: visible !important;
+}
+
+/* Título sempre legível */
+.cs_category.cs_style_1 .cs_category_title {
+  color: #F3ECE4 !important;
+  text-shadow: 0 2px 14px rgba(20, 17, 18, 0.6);
+  font-size: 42px !important;
+  line-height: 1.1;
+  margin-bottom: 8px !important;
+}
+
+/* Subtítulo: sempre visível, cancela o scale(0) do hover do Glowify */
+.cs_category.cs_style_1 .cs_category_subtitle {
+  color: rgba(243, 236, 228, 0.90) !important;
+  text-shadow: 0 1px 8px rgba(20, 17, 18, 0.55);
+  font-size: 13px !important;
+  line-height: 1.55;
+  margin-bottom: 20px !important;
+  max-width: 270px;
+  transform: none !important;
+}
+.cs_category.cs_style_1:hover .cs_category_subtitle {
+  transform: none !important;
+  transform-origin: unset !important;
+}
+
+/* Botão: tira o position absolute do Glowify, fica no fluxo flex */
+.cs_category.cs_style_1 .cs_category_btn {
+  position: static !important;
+  bottom: unset !important;
+  opacity: 1 !important;
+  width: auto !important;
+}
+.cs_category.cs_style_1:hover .cs_category_btn {
+  bottom: unset !important;
+}
+
+/* Estilo do botão: nude glass sobre a foto */
+.cs_category.cs_style_1 .cs_category_btn .cs_btn.cs_style_1 {
+  background-color: rgba(243, 236, 228, 0.92) !important;
+  color: #1E1B1C !important;
+  border-color: transparent !important;
+  font-size: 11px;
+  padding: 9px 22px;
+  letter-spacing: 0.15em;
+}
+
+.cs_category.cs_style_1 .cs_category_btn .cs_btn.cs_style_1:hover {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--accent-light) !important;
+  transform: translateY(-2px);
+}
+
+/* === 6. Header premium — linha única ======================== */
+
+/* Container da linha única */
+.el-header-minimal .cs_main_header {
+  background-color: var(--el-vinho);
+  border-bottom: 1px solid rgba(215, 195, 165, 0.22);
+  box-shadow: 0 10px 30px rgba(30, 27, 28, 0.08);
+}
+.el-header-minimal .cs_main_header .cs_main_header_in {
+  display: flex;
+  align-items: center;
+  height: 76px;
+  min-height: 76px;
+  gap: 0;
+}
+
+/* Logo: flex fixo à esquerda */
+.el-header-minimal .cs_main_header_left {
+  flex: 0 0 auto;
+  min-width: 160px;
+}
+
+/* Nav: ocupa o centro, distribui itens */
+.el-nav-center {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+}
+.el-nav-center .cs_nav_out { width: 100%; }
+.el-nav-center .cs_nav { width: 100%; }
+.el-nav-center .cs_nav_list {
+  display: flex !important;
+  justify-content: center;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.el-nav-center .cs_nav_list li a {
+  font-family: var(--secondary-font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 236, 228, 0.84);
+  text-decoration: none;
+  transition: color 220ms ease, opacity 220ms ease;
+  opacity: 0.75;
+}
+.el-nav-center .cs_nav_list li a:hover {
+  opacity: 1;
+  color: var(--el-champagne);
+}
+
+/* Ícones: flex fixo à direita */
+.el-header-minimal .cs_main_header_right {
+  flex: 0 0 auto;
+  min-width: 160px;
+  justify-content: flex-end;
+}
+
+.el-header-minimal .cs_header_search_form {
+  width: 220px;
+}
+
+.el-header-minimal .cs_header_search_field {
+  height: 42px;
+  border-radius: 4px;
+  border-color: rgba(215, 195, 165, 0.28);
+  background-color: rgba(243, 236, 228, 0.10);
+  color: var(--el-nude);
+  padding: 5px 44px 5px 16px;
+  font-size: 13px;
+}
+
+.el-header-minimal .cs_header_search_field::placeholder {
+  color: rgba(243, 236, 228, 0.70);
+}
+
+.el-header-minimal .cs_header_submit_btn {
+  width: 42px;
+  opacity: 0.82;
+}
+
+.el-header-minimal .cs_header_submit_btn img,
+.el-header-minimal .cs_mobile_search_toggle img,
+.el-header-minimal .cs_header_list img {
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
+}
+
+.el-header-minimal .cs_header_list > li:not(:last-child) {
+  margin-right: 18px;
+  padding-right: 0;
+}
+
+.el-header-minimal .cs_header_list > li:not(:last-child)::before {
+  display: none;
+}
+
+/* Remove estruturas antigas quando uma pagina usa o header minimal */
+.el-header-minimal .cs_top_header,
+.el-header-minimal .cs_bottom_header { display: none; }
+
+.el-header-minimal + .cs_site_header_height_1 {
+  height: 77px;
+}
+
+@media (max-width: 991px) {
+  .el-header-minimal .cs_main_header .cs_main_header_in {
+    height: 80px;
+    min-height: 80px;
+  }
+
+  .el-header-minimal .cs_main_header_left,
+  .el-header-minimal .cs_main_header_right {
+    min-width: auto;
+  }
+
+  .el-header-minimal .cs_main_header_right {
+    gap: 14px;
+  }
+
+  .el-nav-center {
+    flex: initial;
+    display: block;
+  }
+
+  .el-nav-center .cs_nav_out,
+  .el-nav-center .cs_nav {
+    width: auto;
+  }
+
+  .el-nav-center .cs_nav_list {
+    display: block !important;
+    gap: 0;
+  }
+
+  .el-nav-center .cs_nav_list li a {
+    font-size: 18px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--primary);
+    opacity: 1;
+  }
+
+  .el-header-minimal + .cs_site_header_height_1 {
+    height: 81px;
+  }
+}
+
+/* === 6b. Hero inicial: legibilidade premium ================== */
+.cs_hero.cs_style_1 {
+  isolation: isolate;
+  min-height: min(620px, calc(100vh - 116px)) !important;
+  max-height: calc(100vh - 116px);
+  background-position: center center !important;
+}
+
+.cs_hero.cs_style_1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(243, 236, 228, 0.03) 0%, rgba(243, 236, 228, 0.30) 48%, rgba(243, 236, 228, 0.56) 100%),
+    radial-gradient(circle at 74% 44%, rgba(110, 77, 85, 0.10), rgba(110, 77, 85, 0) 42%);
+}
+
+.cs_hero.cs_style_1 .cs_hero_text {
+  max-width: 560px;
+  margin-right: 64px;
+  padding: 30px 34px 34px;
+  border-left: 1px solid rgba(110, 77, 85, 0.18);
+  background-color: rgba(243, 236, 228, 0.26);
+  backdrop-filter: blur(2px);
+}
+
+.cs_hero.cs_style_1 .cs_hero_title {
+  color: var(--el-vinho) !important;
+  font-size: clamp(58px, 5.7vw, 86px) !important;
+  line-height: 1.03;
+  text-shadow: 0 1px 18px rgba(243, 236, 228, 0.72);
+}
+
+.cs_hero.cs_style_1 .cs_hero_subtitle {
+  color: rgba(30, 27, 28, 0.78) !important;
+  max-width: 560px;
+}
+
+.cs_hero.cs_style_1 .cs_hero_mini_img {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .cs_hero.cs_style_1 {
+    min-height: min(560px, calc(100vh - 106px)) !important;
+    max-height: calc(100vh - 106px);
+    background-position: 35% center !important;
+  }
+
+  .cs_hero.cs_style_1 .cs_hero_text {
+    margin: 0 24px;
+    padding: 28px;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 575px) {
+  .cs_hero.cs_style_1 {
+    min-height: 530px !important;
+    max-height: none;
+    background-position: 34% center !important;
+  }
+
+  .cs_hero.cs_style_1::before {
+    background: linear-gradient(90deg, rgba(243, 236, 228, 0.70), rgba(243, 236, 228, 0.52));
+  }
+
+  .cs_hero.cs_style_1 .cs_hero_text {
+    margin: 0 14px;
+    padding: 24px 22px;
+    width: calc(100% - 28px);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .cs_hero.cs_style_1 .cs_hero_title {
+    font-size: 42px !important;
+    line-height: 1.12;
+    max-width: 300px;
+  }
+
+  .cs_hero.cs_style_1 .cs_hero_subtitle {
+    font-size: 17px !important;
+    line-height: 1.55;
+    max-width: 285px;
+  }
+}
+
+/* Logo branding */
+.cs_brand .cs_brand_text { font-family: var(--primary-font); font-weight: 500; color: var(--primary); }
+
+/* === 7. Cards & Surfaces ==================================== */
+
+/* Thumb uniforme: todos os cards com a mesma altura e cover */
+.cs_product_card.cs_style_1 .cs_product_thumb,
+.cs_product_card.cs_style_3 .cs_product_thumb,
+.cs_product_card.cs_style_9 .cs_product_thumb {
+  height: 300px !important;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gray);
+}
+.cs_product_card.cs_style_1 .cs_product_thumb img,
+.cs_product_card.cs_style_3 .cs_product_thumb img,
+.cs_product_card.cs_style_9 .cs_product_thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  max-height: none !important;
+}
+
+.cs_products_view .cs_grid_col {
+  display: flex;
+}
+
+.cs_products_view .cs_product_card,
+.cs_products_view .cs_product_card_in {
+  width: 100%;
+  height: 100%;
+}
+
+.cs_products_view .cs_product_card_in {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs_products_view .cs_product_info {
+  flex: 1;
+}
+
+.cs_products_view .cs_product_info_in {
+  min-height: 184px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cs_products_view .cs_product_title {
+  min-height: 48px;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+}
+
+.cs_products_view .cs_product_price {
+  margin-top: auto;
+}
+
+.cs_card,
+.cs_iconbox,
+.cs_post,
+.cs_blog_card,
+[class*="cs_product_card"] {
+  background-color: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 16px rgba(30, 27, 28, 0.04);
+  transition: transform 280ms cubic-bezier(.22,1,.36,1),
+              border-color 280ms cubic-bezier(.22,1,.36,1),
+              box-shadow 280ms cubic-bezier(.22,1,.36,1);
+}
+.cs_card:hover,
+.cs_iconbox:hover,
+.cs_post:hover,
+.cs_blog_card:hover,
+[class*="cs_product_card"]:hover {
+  border-color: var(--accent);
+  box-shadow: 0 14px 28px rgba(30, 27, 28, 0.06);
+}
+
+/* === 8. Backgrounds utilitários do Glowify ================== */
+.cs_primary_bg_2 { background-color: var(--accent-strong); }   /* era #13282f */
+.cs_gray_bg_2    { background-color: var(--gray); }            /* era #f9f3eb */
+.cs_gray_bg_3    { background-color: var(--gray); }            /* era #f6f6f6 */
+.cs_gray_bg_4    { background-color: rgba(243, 236, 228, 0.6); } /* nude 60% */
+.cs_accent_bg_03p { background-color: rgba(184, 138, 122, 0.05); } /* era pink 3% */
+
+.cs_accent_bg     { background-color: var(--accent); color: var(--white); }
+.cs_accent_light_bg { background-color: var(--accent-light); }
+.cs_primary_color { color: var(--primary); }
+.cs_accent_color  { color: var(--accent); }
+.cs_secondary_color { color: var(--secondary); }
+
+/* === 9. Gradiente do progress bar (era roxo) ================ */
+.cs_progress_in {
+  background: linear-gradient(90deg, var(--primary) 0%, rgba(184, 138, 122, 0.85) 100%) !important;
+}
+
+/* === 10. Inputs / Forms ===================================== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
+input[type="number"],
+textarea,
+select {
+  background-color: var(--white);
+  border: 1px solid var(--border) !important;
+  color: var(--black);
+  border-radius: 4px;
+  font-family: var(--secondary-font);
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(184, 138, 122, 0.15);
+  outline: none;
+}
+
+/* === 11. Badges / labels ==================================== */
+.cs_label,
+.cs_product_label,
+[class*="cs_badge"] {
+  font-family: var(--secondary-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+/* Tags rosa → champagne / rose-gold conforme contexto */
+.cs_label.cs_color_1,
+.cs_product_label.cs_color_1 { background-color: var(--el-champagne); color: var(--el-preto); }
+.cs_label.cs_color_2,
+.cs_product_label.cs_color_2 { background-color: var(--accent); color: var(--white); }
+
+/* === 12. Footer minimalista ================================= */
+.cs_footer.cs_style_1 {
+  background-color: #4A373D !important;
+  color: rgba(243, 236, 228, 0.78) !important;
+  padding: 52px 0 30px;
+  border-top: 1px solid rgba(215, 195, 165, 0.18);
+}
+
+.cs_footer.cs_style_1 > [class*="cs_height_"] {
+  display: none !important;
+  height: 0 !important;
+}
+
+.cs_footer.cs_style_1 .container {
+  max-width: 980px;
+}
+
+.cs_footer.cs_style_1 .text-center {
+  margin-bottom: 0 !important;
+}
+
+.cs_footer.cs_style_1 .text-center img {
+  width: auto;
+  height: 42px !important;
+  max-width: 190px;
+  object-fit: contain;
+}
+
+.cs_footer.cs_style_1 .cs_footer_row {
+  display: none !important;
+}
+
+.cs_footer.cs_style_1 .cs_bottom_footer {
+  margin-top: 30px !important;
+  padding-top: 22px !important;
+  border-top: 1px solid rgba(215, 195, 165, 0.16) !important;
+  color: rgba(243, 236, 228, 0.68);
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.cs_footer.cs_style_1 .cs_footer_links {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.cs_footer.cs_style_1 .cs_footer_links li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.cs_footer.cs_style_1 .cs_footer_links li::after {
+  display: none !important;
+}
+
+.cs_footer.cs_style_1 a {
+  color: rgba(243, 236, 228, 0.72);
+  font-family: var(--secondary-font);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.cs_footer.cs_style_1 a:hover {
+  color: var(--el-champagne);
+}
+
+@media (max-width: 575px) {
+  .cs_footer.cs_style_1 {
+    padding: 42px 0 26px;
+  }
+
+  .cs_footer.cs_style_1 .text-center img {
+    height: 36px !important;
+    max-width: 160px;
+  }
+
+  .cs_footer.cs_style_1 .cs_footer_links {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* === 13. Pequenos refinos =================================== */
+hr { border-color: var(--border); }
+
+img { border-radius: 6px; }
+.cs_product_img img,
+[class*="cs_product"] img,
+.cs_blog_card img,
+.cs_card img { border-radius: 0; } /* mantém imagens de produto sem raio dentro da media */
+
+/* Star ratings (Glowify usa fa-star) */
+.cs_rating_box i,
+.fa-star,
+.fa-solid.fa-star { color: var(--accent); }
+
+/* Preço destacado */
+.cs_price,
+.cs_product_price { color: var(--primary); font-family: var(--secondary-font); font-weight: 500; }
+.cs_price del,
+.cs_product_price del { color: var(--ternary); }
+
+/* === 14. Hover de imagem em cards (sutil) =================== */
+[class*="cs_product"] .cs_product_img,
+.cs_card .cs_card_img {
+  overflow: hidden;
+}
+[class*="cs_product"] .cs_product_img img,
+.cs_card .cs_card_img img {
+  transition: transform 480ms cubic-bezier(.22,1,.36,1);
+}
+[class*="cs_product"]:hover .cs_product_img img,
+.cs_card:hover .cs_card_img img {
+  transform: scale(1.04);
+}

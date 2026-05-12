@@ -1,0 +1,237 @@
+/* ============================================================
+   ÉLEVRA — DESIGN TOKENS
+   ------------------------------------------------------------
+   Tokens base do design system. Carregue ANTES de components.css.
+   Tudo aqui é :root + reset mínimo + base tipográfica.
+   ============================================================ */
+
+:root {
+  /* ============================================================
+     1. CORES INSTITUCIONAIS (paleta oficial)
+     ============================================================ */
+  --nude:        #F3ECE4;
+  --vinho:       #6E4D55;
+  --champagne:   #D7C3A5;
+  --rose-gold:   #B88A7A;
+  --preto:       #1E1B1C;
+  --white:       #FFFFFF;
+
+  /* Tons utilitários derivados */
+  --nude-soft:        #F8F3EE;
+  --nude-deep:        #E9DFD3;
+  --vinho-deep:       #5A3E45;
+  --rose-gold-soft:   rgba(184, 138, 122, 0.55);
+  --rose-gold-faint:  rgba(184, 138, 122, 0.18);
+  --preto-soft:       rgba(30, 27, 28, 0.7);
+  --preto-muted:      rgba(30, 27, 28, 0.5);
+  --preto-faint:      rgba(30, 27, 28, 0.35);
+
+  /* Sinalização (uso pontual: erro, sucesso) */
+  --danger:           #B14B5B;
+  --danger-soft:      rgba(177, 75, 91, 0.10);
+  --success:          #5C7A6B;
+  --success-soft:     rgba(92, 122, 107, 0.10);
+
+  /* ============================================================
+     2. TOKENS SEMÂNTICOS (use estes nos componentes)
+     ============================================================ */
+  --bg:                 var(--nude);
+  --surface:            var(--white);
+  --surface-soft:       var(--nude-soft);
+  --surface-premium:    var(--vinho);
+
+  --text:               var(--preto);
+  --text-muted:         var(--preto-soft);
+  --text-faint:         var(--preto-muted);
+  --text-on-dark:       var(--nude);
+  --text-on-dark-muted: rgba(243, 236, 228, 0.7);
+
+  --brand:              var(--vinho);
+  --accent:             var(--rose-gold);
+  --highlight:          var(--champagne);
+
+  --border:             var(--rose-gold-faint);
+  --border-strong:      rgba(184, 138, 122, 0.35);
+  --border-focus:       var(--rose-gold);
+
+  /* ============================================================
+     3. TIPOGRAFIA
+     ============================================================ */
+  --font-display: "Bodoni Moda", "Playfair Display", Georgia, serif;
+  --font-body:    "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Escala (base 16px) */
+  --text-xs:    0.75rem;    /* 12 */
+  --text-sm:    0.875rem;   /* 14 */
+  --text-base:  1rem;       /* 16 */
+  --text-lg:    1.125rem;   /* 18 */
+  --text-xl:    1.25rem;    /* 20 */
+  --text-2xl:   1.5rem;     /* 24 */
+  --text-3xl:   1.875rem;   /* 30 */
+  --text-4xl:   2.25rem;    /* 36 */
+  --text-5xl:   3rem;       /* 48 */
+  --text-6xl:   3.75rem;    /* 60 */
+  --text-display:    clamp(3rem, 8vw, 5.5rem);
+  --text-display-xl: clamp(3.5rem, 10vw, 7rem);
+
+  /* Pesos */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* Line-height */
+  --leading-tight:   1.1;
+  --leading-snug:    1.25;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.7;
+
+  /* Tracking */
+  --tracking-tight:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.15em;
+  --tracking-widest:  0.32em;
+
+  /* ============================================================
+     4. SPACING SCALE (base 4px)
+     ============================================================ */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ============================================================
+     5. BORDER RADIUS
+     ============================================================ */
+  --radius-none: 0;
+  --radius-sm:   4px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-2xl:  36px;
+  --radius-full: 999px;
+
+  /* ============================================================
+     6. SHADOW (sutis, premium — sem peso)
+     ============================================================ */
+  --shadow-none:    0 0 0 0 transparent;
+  --shadow-sm:      0 2px 6px rgba(30, 27, 28, 0.04);
+  --shadow-md:      0 8px 18px rgba(30, 27, 28, 0.05);
+  --shadow-lg:      0 16px 32px rgba(30, 27, 28, 0.06);
+  --shadow-xl:      0 24px 48px rgba(30, 27, 28, 0.08);
+  --shadow-premium: 0 30px 60px rgba(110, 77, 85, 0.10);
+  --shadow-focus:   0 0 0 3px rgba(184, 138, 122, 0.18);
+
+  /* ============================================================
+     7. MOTION
+     ============================================================ */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 480ms;
+
+  /* ============================================================
+     8. Z-INDEX
+     ============================================================ */
+  --z-base:     1;
+  --z-elevated: 10;
+  --z-sticky:   50;
+  --z-fixed:    100;
+  --z-modal:    1000;
+  --z-toast:    1100;
+
+  /* ============================================================
+     9. CONTAINER MAX-WIDTHS
+     ============================================================ */
+  --container-sm: 640px;
+  --container-md: 960px;
+  --container-lg: 1200px;
+  --container-xl: 1400px;
+
+  /* Breakpoints (referência — usar em @media manualmente)
+     sm: 640px | md: 768px | lg: 1024px | xl: 1280px | 2xl: 1536px */
+}
+
+/* ============================================================
+   IMPORT GOOGLE FONTS
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* ============================================================
+   RESET E BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  color: var(--brand);
+}
+
+h1 { font-size: var(--text-5xl); }
+h2 { font-size: var(--text-4xl); }
+h3 { font-size: var(--text-3xl); }
+h4 { font-size: var(--text-2xl); }
+h5 { font-size: var(--text-xl); }
+h6 { font-size: var(--text-lg); }
+
+p { margin: 0 0 var(--space-4); }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+
+button {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+
+::selection {
+  background: var(--rose-gold);
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
